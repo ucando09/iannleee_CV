@@ -1,31 +1,47 @@
 import type { ExperienceItem } from "./types";
 
-// EDIT ME. Optional section (toggle via siteConfig.sections.experience). Keep it
-// light — this is a founder-facing CV, not a corporate resume.
+// Experience timeline (most recent first). Education is included here per the
+// single-timeline layout — there's no separate Education section.
 
 export const experience: ExperienceItem[] = [
   {
-    role: "Independent Builder", // TODO
+    role: "Independent Builder / Vibe Coder",
     org: "Self-directed",
-    start: "2023",
+    start: "2025",
     end: "Present",
     summary:
-      "Design, build, and ship web products end-to-end — using AI to move at the pace of a small team.",
+      "Design, build, and ship web products end-to-end using an AI-first ('vibe coding') workflow.",
     highlights: [
-      "Shipped 6+ products from idea to live URL, several with real users.",
-      "Adopted an AI-first workflow (agentic coding, prompt-driven scaffolding) to cut build time dramatically.",
+      "Built 10+ web apps solo — from idea to deployed URL — with AI in the loop across the whole build.",
+      "Currently building a curriculum-map tool to share with fellow students.",
     ],
   },
   {
-    role: "Software Engineer", // TODO
-    org: "A Startup",
-    start: "2021",
-    end: "2023",
+    role: "B.S. Electrical & Electronic Engineering",
+    org: "Chung-Ang University",
+    start: "2026",
+    end: "Present",
     summary:
-      "Full-stack engineer on a small product team; owned features from spec to production.",
+      "Switched into EEE to go deeper on the technical and hardware side of building.",
+  },
+  {
+    role: "Research Team Lead",
+    org: "Undergraduate Economics Research Team, Chung-Ang University",
+    start: "2025",
+    end: "2025",
+    summary:
+      "Led an all-undergraduate team through an empirical research project end-to-end.",
     highlights: [
-      "Built and maintained core product features used by thousands of users.",
-      "Set up CI/CD and cut deploy time from hours to minutes.",
+      "Directed the research and ran the data analysis on large housing/rent datasets.",
+      "Presented the results at National Taiwan University (Dec 2025); 3rd place in the department forum.",
     ],
+  },
+  {
+    role: "B.S. Economics",
+    org: "Chung-Ang University",
+    start: "2025",
+    end: "2026",
+    summary:
+      "Started in Economics — foundation in statistics, econometrics, and empirical data analysis.",
   },
 ];
