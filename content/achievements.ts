@@ -1,26 +1,15 @@
 import type { Achievement } from "./types";
 
-// EDIT ME. Awards, milestones, recognitions. Keep them concrete and dated.
-// Delete any you can't back up — an empty-but-honest list beats a padded one.
+// Real achievements. Each entry renders as: title · issuer — date, with an
+// optional description and an optional link. Add or remove entries freely.
 
 export const achievements: Achievement[] = [
   {
-    title: "1st place — AI Builders Hackathon", // TODO
-    issuer: "Some Hackathon",
+    title: "3rd Place — Economics Research Forum",
+    issuer: "Dept. of Economics, Chung-Ang University",
     date: "2025",
     description:
-      "Built and demoed a working AI product in 24 hours; judged best overall out of 40 teams.",
-    url: "https://example.com", // TODO or remove
-  },
-  {
-    title: "10k+ users on a side project", // TODO
-    date: "2025",
-    description: "Grew a solo-built tool past 10,000 users with zero marketing spend.",
-  },
-  {
-    title: "Open-source: 800+ GitHub stars", // TODO
-    date: "2024",
-    description: "Maintained a developer tool that crossed 800 stars and 30 contributors.",
-    url: "https://github.com/your-handle",
+      "Team research project — “Does building new dormitories lower rents for nearby housing?” I ran the empirical analysis, applying a range of data-analysis methods to large housing datasets. We presented the results at National Taiwan University (Dec 2025) to faculty and students.",
+    url: "https://econ.cau.ac.kr/news/notice/?mod=document&keyword=%ED%8F%AC%EB%9F%BC&uid=102",
   },
 ];
