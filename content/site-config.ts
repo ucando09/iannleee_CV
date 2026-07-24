@@ -16,7 +16,7 @@ export const siteConfig: SiteConfig = {
   location: "Seoul, South Korea", // TODO: confirm location (or remove)
   email: "iannleee@naver.com", // TODO: confirm contact email
   resumeUrl: "/resume.pdf", // swap the file in /public to update
-  siteUrl: "https://your-cv.vercel.app", // TODO: set final deploy URL (used for SEO/OG)
+  siteUrl: "https://iannleeecv.vercel.app", // live deploy URL — feeds SEO canonical, sitemap, robots, OG
   socials: {
     github: {
       label: "GitHub",
