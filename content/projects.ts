@@ -1,52 +1,63 @@
 import type { Project } from "./types";
 
-// EDIT ME. These are placeholder projects to show the layout. Replace with real
-// ones. `featured: true` projects render first. Add an `image` (put the file in
-// /public/images/projects/) for a richer card; it's optional.
+// Real projects. `featured: true` cards render first, then by most recent year.
+// Add a live demo or repo under `links` to show buttons; add an `image`
+// (in /public/images/projects/) for a screenshot. Both optional.
 
 export const projects: Project[] = [
   {
-    slug: "shipfast-ai",
-    title: "ShipFast AI", // TODO: real project name
+    slug: "banari",
+    title: "BANARI",
     description:
-      "An AI pair-builder that turns a plain-English spec into a deployed web app — scaffolds the repo, wires the database, and opens a preview URL. Built solo in a weekend to prove how far vibe coding can go.",
-    tags: ["Next.js", "Anthropic API", "Vercel"],
-    role: "Solo — design, build, deploy",
-    links: { demo: "https://example.com", repo: "https://github.com/your-handle/shipfast-ai" }, // TODO
+      "A virtual try-on wardrobe app. Build a body profile from your measurements, browse real-store outfits with size charts, preview how a look fits you, and save it to your wardrobe. Uses TensorFlow.js pose detection to map clothing onto your body.",
+    tags: ["React", "TensorFlow.js", "Pose Detection", "Vite"],
+    role: "Solo — design, build, ship",
+    links: {},
+    featured: true,
+    year: 2026,
+  },
+  {
+    slug: "portfolio",
+    title: "Portfolio — AI-agent-first finance",
+    description:
+      "A personal money manager where the AI does the data entry. Tell Claude what you spent in any session and a custom MCP server records it — transactions, budgets, recurring bills, even stock trades. The React app is just for looking: dashboard, charts, phone-friendly.",
+    tags: ["MCP Server", "TypeScript", "React", "Recharts", "Zod"],
+    role: "Solo builder",
+    links: {},
     featured: true,
     year: 2025,
   },
   {
-    slug: "readme-radar",
-    title: "Readme Radar", // TODO
+    slug: "tenk",
+    title: "tenK — Mastery Tracker",
     description:
-      "A tool that scores and rewrites GitHub READMEs for clarity using an LLM, with a live diff view. Reached the front page of a dev community and 1k+ repos scanned in the first month.",
-    tags: ["React", "Node.js", "OpenAI API", "Cloudflare Workers"],
+      "Track your journey to 10,000 hours of deliberate practice. Log Pomodoro sessions, attach photo diary memos, watch progress fill a GitHub-style heatmap, and compare weekly hours with friends on a leaderboard. Real-time sync across devices.",
+    tags: ["React", "Supabase", "Zustand", "TypeScript"],
     role: "Solo builder",
-    links: { demo: "https://example.com", repo: "https://github.com/your-handle/readme-radar" }, // TODO
+    links: {},
     featured: true,
     year: 2025,
   },
   {
-    slug: "budget-loop",
-    title: "BudgetLoop", // TODO
+    slug: "sprout",
+    title: "Sprout — Investing Education",
     description:
-      "A personal-finance tracker with a natural-language input box — type 'lunch 12k' and it categorizes, stores, and charts the spend. Real users, real retention.",
-    tags: ["Next.js", "PostgreSQL", "Prisma", "Recharts"],
-    role: "Full-stack",
-    links: { repo: "https://github.com/your-handle/budgetloop" }, // TODO
-    featured: false,
-    year: 2024,
+      "A mobile app that teaches investing, rebuilt from my earlier web version in React Native + Expo and structured as a monorepo (separate learner and content-admin apps) for App Store and Play Store release. Content lives in Supabase.",
+    tags: ["React Native", "Expo", "Supabase", "NativeWind"],
+    role: "Solo builder",
+    links: {},
+    featured: true,
+    year: 2025,
   },
   {
-    slug: "standup-bot",
-    title: "Standup Bot", // TODO
+    slug: "map-of-math-and-science",
+    title: "Map of Math & Science",
     description:
-      "A Slack bot that collects async standups, summarizes blockers with an LLM, and posts a digest. Used daily by a 12-person team.",
-    tags: ["TypeScript", "Slack API", "Anthropic API", "Docker"],
+      "An interactive atlas of ideas — a zoomable 3D graph of ~50 concepts across eight fields, plus a historical timeline from Aristotle to gravitational waves, all cross-linked. Every node opens a one-line explainer and a deeper dive that jumps you around the map.",
+    tags: ["React", "Three.js", "KaTeX", "Data-viz"],
     role: "Solo builder",
-    links: { repo: "https://github.com/your-handle/standup-bot" }, // TODO
-    featured: false,
-    year: 2024,
+    links: {},
+    featured: true,
+    year: 2025,
   },
 ];
