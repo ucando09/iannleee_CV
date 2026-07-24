@@ -34,7 +34,7 @@ export const projects: Project[] = [
       "Track your journey to 10,000 hours of deliberate practice. Log Pomodoro sessions, attach photo diary memos, watch progress fill a GitHub-style heatmap, and compare weekly hours with friends on a leaderboard. Real-time sync across devices.",
     tags: ["React", "Supabase", "Zustand", "TypeScript"],
     role: "Solo builder",
-    links: {},
+    links: { demo: "https://ten-k-web.vercel.app", repo: "https://github.com/ucando09/tenK" },
     featured: true,
     year: 2025,
   },
