@@ -1,41 +1,37 @@
 import type { SiteConfig } from "./types";
 
-// ─────────────────────────────────────────────────────────────────────────────
-// EDIT ME. This is the single source of truth for identity, links, and the
-// hero pitch. Everything marked `// TODO` is placeholder copy — replace it with
-// the real thing before launch.
-// ─────────────────────────────────────────────────────────────────────────────
+// Single source of truth for identity, links, and the hero pitch.
 
 export const siteConfig: SiteConfig = {
-  name: "Ian Lee", // TODO: confirm full name / preferred display name
+  name: "Ian Lee",
   initials: "IL",
-  role: "Technical Builder & Vibe Coder",
-  tagline: "I ship real products — with AI in the loop, end to end.",
+  role: "Builder & Researcher",
+  tagline:
+    "I build products by coding with AI, and I build & research because I love it: EEE, physics, math.",
   pitch:
-    "I'm the technical half of a founding team: I take a rough idea and turn it into a shipped, working product fast. I code across the stack, lean heavily on AI to move quicker, and care about the details that make software feel trustworthy. Looking for a co-founder to build something people actually use.", // TODO: refine pitch
-  location: "Seoul, South Korea", // TODO: confirm location (or remove)
-  email: "iannleee@naver.com", // TODO: confirm contact email
-  resumeUrl: "/resume.pdf", // swap the file in /public to update
-  siteUrl: "https://iannleeecv.vercel.app", // live deploy URL — feeds SEO canonical, sitemap, robots, OG
+    "I'm an Electrical & Electronic Engineering undergrad at Chung-Ang University, and I like making things. I lean on AI to build fast — web and mobile apps, tools, little experiments — and I care about the craft that makes software feel right. Outside of shipping, I dig into the stuff I find genuinely fun: electronics, physics, and math. This site is a running snapshot of what I've built and what I'm exploring.",
+  location: "Seoul, South Korea",
+  email: "iannleee@naver.com",
+  resumeUrl: "/resume.pdf",
+  siteUrl: "https://iannleeecv.vercel.app",
   socials: {
     github: {
       label: "GitHub",
-      href: "https://github.com/your-handle", // TODO
-      handle: "@your-handle",
+      href: "https://github.com/ucando09",
+      handle: "@ucando09",
     },
     linkedin: {
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/your-handle", // TODO
-      handle: "in/your-handle",
+      href: "https://www.linkedin.com/in/ian-lee-604b55351/",
+      handle: "Ian Lee",
     },
     x: {
       label: "X",
-      href: "https://x.com/your-handle", // TODO — delete this block if unused
-      handle: "@your-handle",
+      href: "https://x.com/1anleeee",
+      handle: "@1anleeee",
     },
   },
   sections: {
-    // Flip to false to drop the Experience section entirely (blueprint §4).
     experience: true,
   },
 };

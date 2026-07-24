@@ -37,13 +37,12 @@ export function Contact() {
     <section id="contact" className="scroll-mt-20 border-t border-border px-6 py-24 sm:py-32">
       <div className="mx-auto max-w-5xl">
         <SectionHeading eyebrow="06 / Contact">
-          Let&apos;s build something
+          Get in touch
         </SectionHeading>
 
         <RevealOnScroll>
           <p className="max-w-xl text-base leading-relaxed text-foreground/70">
-            If you&apos;re looking for a technical co-founder — or just want to
-            talk shop — the fastest way to reach me is email. I read everything.
+            Want to talk building, research, or just say hi? Email is the fastest way to reach me — I read everything.
           </p>
         </RevealOnScroll>
 

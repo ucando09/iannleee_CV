@@ -5,7 +5,7 @@ import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
 const facts = [
   { label: "Approach", value: "Ship first, polish fast" },
   { label: "Superpower", value: "AI-in-the-loop building" },
-  { label: "Looking for", value: "A co-founder to build with" },
+  { label: "Into", value: "EEE, physics, math" },
 ];
 
 export function About() {
@@ -17,24 +17,23 @@ export function About() {
         <div className="grid gap-12 md:grid-cols-[1.5fr_1fr]">
           <RevealOnScroll>
             <div className="space-y-4 text-base leading-relaxed text-foreground/75">
-              {/* TODO: replace with real bio. 2–3 short paragraphs, first person. */}
               <p>
-                I'm a hands-on technical builder. Give me a rough idea and I'll
+                I&apos;m a builder at heart. Give me a rough idea and I&apos;ll
                 turn it into a working, deployed product — fast. I write code
-                across the stack, but what actually makes me quick is how I work:
-                AI is in the loop for almost everything, from scaffolding to
-                debugging to shipping.
+                across the stack, but what actually makes me quick is how I
+                work: AI is in the loop for almost everything, from scaffolding
+                to debugging to shipping.
               </p>
               <p>
-                I care about the craft that makes software feel trustworthy —
-                the loading states, the empty states, the details nobody asks
-                for but everybody notices. And I care even more about shipping,
-                because a live product beats a perfect plan every time.
+                I care about the craft that makes software feel right — the
+                loading states, the empty states, the details nobody asks for
+                but everybody notices.
               </p>
               <p>
-                Right now I'm looking for the right person to build a company
-                with. If you've got the market and the customers, I can be the
-                technical half that makes it real.
+                Building isn&apos;t the whole story, though. I switched into
+                Electrical &amp; Electronic Engineering because I love the
+                underlying ideas, and I spend a lot of my time researching the
+                things I find genuinely fun: electronics, physics, and math.
               </p>
             </div>
           </RevealOnScroll>

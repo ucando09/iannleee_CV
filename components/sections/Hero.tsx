@@ -14,7 +14,7 @@ export function Hero() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
             </span>
-            Open to co-founder conversations
+            Currently building and researching
           </p>
 
           <h1 className="font-mono text-4xl font-semibold leading-[1.05] tracking-tight text-foreground opacity-0 animate-[fade-up_0.5s_ease-out_0.15s_forwards] sm:text-6xl">
