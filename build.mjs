@@ -1,13 +1,17 @@
-// Makes posts/index.json from the Markdown files in posts/.
-// Vercel runs this on every upload, so adding a post is just adding a file.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Vercel runs this on every upload. It puts the finished site in public/:
+// the page, the study record, and the posts with a freshly made list of them.
+// Adding a post is just adding a file to posts/.
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
-const dir = new URL('./posts/', import.meta.url);
+const root = new URL('./', import.meta.url);
+const out = new URL('./public/', root);
+const postsDir = new URL('./posts/', root);
+
 const seen = new Set();
-const posts = readdirSync(dir)
+const posts = readdirSync(postsDir)
   .filter((f) => f.toLowerCase().endsWith('.md') && !f.startsWith('_'))
   .map((file) => {
-    const raw = readFileSync(new URL(file, dir), 'utf8').replace(/^﻿/, '');
+    const raw = readFileSync(new URL(file, postsDir), 'utf8').replace(/^﻿/, '');
     const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(raw);
     const meta = {};
     if (fm) for (const line of fm[1].split(/\r?\n/)) {
@@ -27,5 +31,10 @@ const posts = readdirSync(dir)
   })
   .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
-writeFileSync(new URL('index.json', dir), JSON.stringify(posts, null, 1) + '\n');
-console.log('posts/index.json: ' + posts.length + ' post' + (posts.length === 1 ? '' : 's'));
+rmSync(out, { recursive: true, force: true });
+mkdirSync(out, { recursive: true });
+cpSync(new URL('./index.html', root), new URL('./index.html', out));
+cpSync(new URL('./focus/', root), new URL('./focus/', out), { recursive: true });
+cpSync(postsDir, new URL('./posts/', out), { recursive: true, filter: (src) => !/[\\/]_[^\\/]*$/.test(src) && !/[\\/]\.gitkeep$/.test(src) });
+writeFileSync(new URL('./posts/index.json', out), JSON.stringify(posts, null, 1) + '\n');
+console.log('public/ is ready: ' + posts.length + ' post' + (posts.length === 1 ? '' : 's'));

@@ -10,8 +10,8 @@ A one-page site: Projects, Recognition, About, My interests (posts) and Focus (a
 | `posts/` | One file per post. Photos go in `posts/img/`. |
 | `posts/_template.md` | A post to copy from. Files that start with `_` never appear on the site. |
 | `focus/record.json` | The study record. My study timer writes it. Do not edit it by hand. |
-| `build.mjs` | Makes the list of posts (`posts/index.json`). Vercel runs it by itself. |
-| `vercel.json` | Tells Vercel this is a plain page and to run `build.mjs`. |
+| `build.mjs` | Puts the finished site together in a `public` folder and makes the list of posts. Vercel runs it by itself. |
+| `vercel.json` | Tells Vercel this is a plain page, to run `build.mjs`, and to publish the `public` folder. |
 
 ## How to add a post
 
