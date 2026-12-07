@@ -1,8 +1,13 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-07T18:47:11+09:00",
- "live": null,
+ "updated": "2026-12-07T19:39:27+09:00",
+ "live": {
+  "title": "Finals Study",
+  "endsAt": 1796643567477,
+  "goalsDone": 0,
+  "goalsTotal": 1
+ },
  "days": [
   {
    "date": "2026-12-07",
@@ -22,6 +27,22 @@
      ],
      "closed": [],
      "stills": 113
+    },
+    {
+     "title": "Finals Study",
+     "start": "19:39",
+     "planned": 60,
+     "focus": 0,
+     "over": 0,
+     "goals": [
+      {
+       "text": "Finish Ch.6 (Sections 6.5 ~ 6.8) Cornell",
+       "status": "open"
+      }
+     ],
+     "closed": [],
+     "live": true,
+     "stills": 0
     }
    ],
    "clips": [
@@ -34,8 +55,8 @@
      "sha": "75daaaf255510d83388125cb4d368934e8436ab49e483d174fa40c311b5819a1"
     }
    ],
-   "sig": "tiSHV8bwkUjOZZaCi959I1wCx0aMh/ymFNW4gf2risXiJtp7Zsf2+4OXKH6NMDstOWvoY8JCX5tGqcBHl6Ea/g=="
+   "sig": "i3rSo7QJI+rrB3lHi2TiHrxlmTQ8L3Ge0Pj+ntTnKBCQfqQajklWtQmKakuvNUDi+E6SUdtMeKKNrrMvPUfz5A=="
   }
  ],
- "seal": "Dm2x12DxKXuA3J+NV9dURKT3BXnyEaxyG1B1YAYnP2bn2U2zmg8yjcNeFAAPJjL5iQUgZq/sw0n/6ygj/jK47Q=="
+ "seal": "G9a16EqcTza1kF/B+e/VIlQT1GgLEPPpcB1JVcH5sghTxIRpZcxijphHiSBDZlSrB6B1Ccd3DRN9cZ+dd+oRsQ=="
 }
