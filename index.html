@@ -242,6 +242,23 @@ h1,h2,h3{text-wrap:balance}
 .ic{width:16px;height:16px;margin-top:4px;flex:none}
 .s-intime{color:var(--ok)} .s-late{color:var(--late)} .s-putoff,.s-open{color:var(--cold)}
 .sub-h{font:600 15px/1.3 var(--font-body);margin:18px 0 8px;color:var(--ink)}
+.lapse{margin:0 0 20px}
+.lapse-frame{position:relative;width:min(100%,360px);aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;cursor:pointer}
+.lapse-frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.lapse-play{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:border-color .15s,color .15s,transform .15s}
+.lapse-play svg{width:20px;height:20px;margin-left:3px}
+.lapse-frame:hover .lapse-play{border-color:var(--coral);color:var(--coral-text)}
+.lapse-play:active{transform:scale(.96)}
+.lapse-frame.loading .lapse-play{animation:lapse-wait 1s ease-in-out infinite alternate}
+.lapse-frame.playing .lapse-play{display:none}
+.lapse-bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:1}
+.lapse-bar b{display:block;height:100%;width:0;background:var(--coral)}
+.lapse figcaption,.lapse-note{color:var(--ink-2);font-size:14.5px;max-width:52ch}
+.lapse figcaption{margin-top:9px}
+.lapse-note{margin:0 0 20px}
+.lapse-msg{display:block;color:var(--coral-text)}
+@keyframes lapse-wait{from{opacity:1}to{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.lapse-frame.loading .lapse-play{animation:none;opacity:.5}}
 .closed{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .closed li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;font-size:15px}
 .closed .t{color:var(--ink-3);font-variant-numeric:tabular-nums;font-size:14px;padding-top:1px}
@@ -575,8 +592,15 @@ function load(rec){
   ((rec && rec.days) || []).forEach(function(d){
     if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date || '') || d.date > TODAY) return;
     var day = { date:d.date, carry:d.carry && d.carry.goals && d.carry.goals.length ? d.carry : null, closed:Array.isArray(d.closed) ? d.closed.slice() : [] };
+    // time-lapse clips of the day: a file in focus/clips/ with its fingerprint, or a note that one was taken down
+    day.clips = (Array.isArray(d.clips) ? d.clips : []).map(function(c){
+      if (c && c.removed) return { removed:true, at:c.at || '' };
+      if (!c || !/^clips\/[0-9a-z-]+\.(mp4|webm)$/.test(c.file || '') || !/^[0-9a-f]{64}$/.test(c.sha || '')) return null;
+      return { file:c.file, sha:c.sha, at:c.at || '', sec:+c.sec || 0 };
+    }).filter(Boolean);
     day.sessions = (d.sessions || []).map(function(x){
       return { title:x.title || 'Study session', start:x.start || '', planned:+x.planned || 0, focus:+x.focus || 0, over:+x.over || 0, live:!!x.live, clockOut:x.clockOut || '', released:!!x.released,
+        stills:typeof x.stills === 'number' ? x.stills : null,
         goals:(x.goals || []).map(function(g){ return { text:g.text || '', status:/^(intime|late|putoff|open)$/.test(g.status) ? g.status : 'open', at:g.at, lateMin:g.lateMin, after:g.after }; }),
         closed:Array.isArray(x.closed) ? x.closed : [] };
     });
@@ -700,6 +724,74 @@ function closedLi(x){
   return '<li><span class="t">' + esc(x.t || '') + '</span><span><b>' + esc(x.what) + '</b>' + (x.note ? ' (' + esc(x.note) + ')' : '') + ', ' + how + extra
     + (x.reason ? '<br><q>' + esc(x.reason) + '</q>' : '') + ' ' + chip + (x.said && !x.back ? '<span class="said">' + esc(x.said) + '</span>' : '') + '</span></li>';
 }
+/* The day's time-lapse: one still every half minute while the clock ran. Nothing is fetched until
+   someone points at the frame or presses play, so a year of clips costs a visitor nothing. */
+var PLAY_IC = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.6v14.8a1 1 0 0 0 1.5.86l12.4-7.4a1 1 0 0 0 0-1.72L5.5 1.74A1 1 0 0 0 4 2.6z" fill="currentColor"/></svg>';
+function lapseClips(day){ return (day && day.clips || []).filter(function(c){ return !c.removed; }); }
+function lapseHTML(day){
+  var clips = lapseClips(day), gone = day.clips.length - clips.length;
+  var filmed = day.sessions.some(function(s){ return s.stills != null; });
+  if (clips.length) {
+    var sec = Math.max(1, Math.round(clips.reduce(function(a, c){ return a + c.sec; }, 0)));
+    return '<figure class="lapse" data-lapse="' + day.date + '"><div class="lapse-frame"><button type="button" class="lapse-play" aria-label="Play the time-lapse of this day, ' + sec + ' seconds">' + PLAY_IC + '</button><span class="lapse-bar" aria-hidden="true"><b></b></span></div><figcaption>Time-lapse of the day, ' + sec + ' s. One still every 30 seconds while the clock ran.' + (gone ? ' Part of it was taken down.' : '') + '<span class="lapse-msg" role="status"></span></figcaption></figure>';
+  }
+  if (gone) return '<p class="lapse-note">The time-lapse of this day was taken down.</p>';
+  if (!filmed) return '';
+  var coming = day.sessions.some(function(s){ return s.live && s.stills > 0; });
+  return '<p class="lapse-note">' + (coming ? 'The time-lapse of this day appears when the session ends.' : 'No time-lapse this day.') + '</p>';
+}
+var LAPSE = { cache:{}, run:0 };
+function lapseFetch(c){
+  if (!LAPSE.cache[c.file]) {
+    LAPSE.cache[c.file] = fetch('focus/' + c.file).then(function(r){ if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(function(buf){
+      // the record is signed and carries the clip's fingerprint: a clip that was swapped does not match it
+      var check = window.crypto && crypto.subtle ? crypto.subtle.digest('SHA-256', buf) : Promise.resolve(null);
+      return check.then(function(d){
+        if (d) { var hex = Array.prototype.map.call(new Uint8Array(d), function(b){ return (b < 16 ? '0' : '') + b.toString(16); }).join(''); if (hex !== c.sha) throw new Error('mismatch'); }
+        return URL.createObjectURL(new Blob([buf], { type:/\.mp4$/.test(c.file) ? 'video/mp4' : 'video/webm' }));
+      });
+    });
+    LAPSE.cache[c.file].catch(function(e){ if (!e || e.message !== 'mismatch') delete LAPSE.cache[c.file]; });
+  }
+  return LAPSE.cache[c.file];
+}
+function lapseToggle(fig){
+  var frame = $('.lapse-frame', fig), v = $('video', frame), msg = $('.lapse-msg', fig), bar = $('.lapse-bar b', fig);
+  var clips = lapseClips(DAYS.get(fig.dataset.lapse)), total = clips.reduce(function(a, c){ return a + c.sec; }, 0) || 1;
+  if (v && !v.ended && frame.classList.contains('playing')) { v.pause(); frame.classList.remove('playing'); return; }
+  if (v && v.paused && !v.ended && v.currentSrc && fig.lapseRun === LAPSE.run) { frame.classList.add('playing'); v.play(); return; }
+  if (!clips.length) return;
+  var run = ++LAPSE.run, i = 0, before = 0;
+  fig.lapseRun = run;
+  if (!v) {
+    v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Time-lapse of ' + fmtLong(fig.dataset.lapse));
+    v.addEventListener('error', function(){ frame.classList.remove('loading', 'playing'); msg.textContent = 'This browser cannot play the clip.'; });
+    v.addEventListener('timeupdate', function(){ bar.style.width = Math.min(100, (v.lapseBefore + v.currentTime) / v.lapseTotal * 100) + '%'; });
+    v.addEventListener('ended', function(){ if (v.lapseNext) v.lapseNext(); });
+    frame.insertBefore(v, frame.firstChild);
+  }
+  v.lapseTotal = total; msg.textContent = '';
+  var fail = function(e){
+    if (run !== LAPSE.run) return;
+    frame.classList.remove('loading', 'playing');
+    msg.textContent = e && e.message === 'mismatch' ? 'This clip does not match the timer\u2019s record, so it is not shown.' : 'The clip did not load. Press play to try again.';
+  };
+  var next = function(){
+    if (run !== LAPSE.run || !document.contains(fig)) return;
+    if (i >= clips.length) { frame.classList.remove('playing'); bar.style.width = '100%'; return; }
+    var c = clips[i];
+    frame.classList.add('loading');
+    lapseFetch(c).then(function(url){
+      if (run !== LAPSE.run || !document.contains(fig)) return;
+      v.lapseBefore = before; v.lapseNext = function(){ before += c.sec; i++; next(); };
+      v.src = url;
+      frame.classList.remove('loading'); frame.classList.add('playing');
+      var p = v.play(); if (p && p.catch) p.catch(function(){ frame.classList.remove('playing'); });
+    }).catch(fail);
+  };
+  bar.style.width = '0'; next();
+}
 function renderDay(){
   var mon = addDays(curDay, -dow(curDay)), h = '<div class="ribbon">', i, day = DAYS.get(curDay);
   for (i=0;i<7;i++) h += dayBtn(addDays(mon,i), i, addDays(mon,i) === curDay);
@@ -712,6 +804,7 @@ function renderDay(){
   if (day && day.edited) h += ' This day was changed after the timer wrote it. Its signature does not match.';
   h += '</p></div></div>';
   if (!day) return h;
+  h += lapseHTML(day);
   day.sessions.forEach(function(s){
     var over = s.live ? 0 : (s.over||0), tl, tk;
     if (s.live) { tl = '<i class="p" style="flex:3"></i><i class="o" style="flex:7"></i>'; tk = '<span>Planned ' + hm(s.planned) + '</span><span>' + (s.clockOut ? 'Clock ran out ' + esc(s.clockOut) + '. ' : '') + 'Still open.</span>'; }
@@ -786,6 +879,7 @@ function popHTML(d){
   var f = [];
   if (day.planned) f.push('Planned ' + hm(day.planned));
   if (day.closed.length) f.push(day.closed.length + (day.closed.length === 1 ? ' distraction' : ' distractions'));
+  if (lapseClips(day).length) f.push('time-lapse');
   if (day.edited) f.push('edited by hand');
   return h + (f.length ? '<div class="pf">' + f.join(', ') + '</div>' : '');
 }
@@ -799,12 +893,18 @@ function showPop(el){
 function hidePop(){ pop.classList.remove('on'); }
 stage.addEventListener('mouseover', function(e){ var t = e.target.closest('[data-date]'); if (t && stage.contains(t)) showPop(t); else hidePop(); });
 stage.addEventListener('mouseleave', hidePop);
+// pointing at the frame starts loading the first clip, so pressing play starts at once
+stage.addEventListener('pointerover', function(e){
+  var t = e.target.closest('.lapse'), c = t && lapseClips(DAYS.get(t.dataset.lapse))[0];
+  if (c) lapseFetch(c).catch(function(){});
+});
 stage.addEventListener('focusin', function(e){ var t = e.target.closest('.day[data-date]'); if (t) showPop(t); else hidePop(); });
 stage.addEventListener('focusout', hidePop);
 
 /* ---------- interactions ---------- */
 stage.addEventListener('click', function(e){
   var t;
+  if ((t = e.target.closest('.lapse-frame'))) { lapseToggle(t.closest('.lapse')); return; }
   if ((t = e.target.closest('.seg button'))) { view = t.dataset.view; go(); return; }
   if ((t = e.target.closest('.sq[data-date]')) && t.dataset.date <= TODAY && DAYS.get(t.dataset.date)) { curDay = t.dataset.date; view = 'day'; go(); return; }
   if ((t = e.target.closest('.mblock'))) { curMonth = t.dataset.month; view = 'month'; go(); return; }
