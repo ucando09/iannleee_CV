@@ -1,8 +1,41 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-07T17:50:00+09:00",
+ "updated": "2026-12-07T18:47:11+09:00",
  "live": null,
- "days": [],
- "seal": "fnBGP1q5rByxBOJgpc55Z6y+T9EdotDExkyb/ZJnRXKWEryVtchvHkBg2wPYHhmZYfSLsvnGoF+ERC8BsHop/Q=="
+ "days": [
+  {
+   "date": "2026-12-07",
+   "sessions": [
+    {
+     "title": "Finals Study",
+     "start": "17:50",
+     "planned": 60,
+     "focus": 56,
+     "over": 0,
+     "goals": [
+      {
+       "text": "Telecommunications Engineering Ch.6 Cornell review",
+       "at": "18:47",
+       "status": "intime"
+      }
+     ],
+     "closed": [],
+     "stills": 113
+    }
+   ],
+   "clips": [
+    {
+     "file": "clips/2026-12-07-1750.mp4",
+     "at": "17:50",
+     "sec": 9.4,
+     "frames": 113,
+     "bytes": 349861,
+     "sha": "75daaaf255510d83388125cb4d368934e8436ab49e483d174fa40c311b5819a1"
+    }
+   ],
+   "sig": "tiSHV8bwkUjOZZaCi959I1wCx0aMh/ymFNW4gf2risXiJtp7Zsf2+4OXKH6NMDstOWvoY8JCX5tGqcBHl6Ea/g=="
+  }
+ ],
+ "seal": "Dm2x12DxKXuA3J+NV9dURKT3BXnyEaxyG1B1YAYnP2bn2U2zmg8yjcNeFAAPJjL5iQUgZq/sw0n/6ygj/jK47Q=="
 }
