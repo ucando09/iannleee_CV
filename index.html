@@ -249,6 +249,10 @@ h1,h2,h3{text-wrap:balance}
 .chip{display:inline-block;font-size:12.5px;line-height:1;padding:4px 8px;border-radius:999px;border:1px solid currentColor;margin-left:4px;vertical-align:1px;white-space:nowrap}
 .chip.yes{color:var(--ok)} .chip.no{color:var(--coral-text)} .chip.na{color:var(--ink-3)}
 .chip.cost{background:var(--coral);border-color:var(--coral);color:#fff}
+.closed .said{display:block;font-size:13.5px;color:var(--ink-2);margin-top:2px}
+.tag.bad{background:color-mix(in srgb,var(--coral) 18%,transparent);color:var(--coral-text)}
+.day.edited .dot::after{content:"";position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 2px var(--card)}
+.tile.warn .d{color:var(--coral-text);font-weight:500}
 .tag{display:inline-block;font-size:12.5px;padding:3px 8px;border-radius:6px;background:color-mix(in srgb,var(--line) 65%,transparent);color:var(--ink-2);vertical-align:2px;margin-left:6px;font-weight:500}
 .tag.real{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
 .empty{color:var(--ink-2);padding:8px 0}
@@ -534,6 +538,37 @@ var clock = function(mins){ mins = ((mins%1440)+1440)%1440; return pad(Math.floo
 var TODAY = (function(){ try { var t = new Date().toLocaleDateString('en-CA', { timeZone:'Asia/Seoul' }); if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t; } catch (e) {} return ymd(new Date()); })();
 var FIRST = TODAY, LIVE = null, DAYS = new Map();
 var BEST = { n:0, from:null, to:null }, CUR = 0;
+
+// Every day in the record is signed by the timer on my laptop. A day whose signature does not
+// match this key was changed by hand after the timer wrote it, and the page says so.
+var RECORD_KEY = 'BJauoXX5yQqeQ4M1veZLveKjGc3CkEndBnloykEkxt0XqKPtUobe5/xcjejxtHk/D5I3uBLHSLm9EtmAJcZPSyU=';
+var SEAL = { checked:false, broken:false };
+function canonical(v){
+  if (Array.isArray(v)) return '[' + v.map(canonical).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).filter(function(k){ return v[k] !== undefined; }).sort().map(function(k){ return JSON.stringify(k) + ':' + canonical(v[k]); }).join(',') + '}';
+  return JSON.stringify(v === undefined ? null : v);
+}
+function fromB64(t){ var bin = atob(t), u = new Uint8Array(bin.length), i; for (i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+function checkSeals(rec){
+  SEAL = { checked:false, broken:false };
+  var days = (rec && rec.days) || [];
+  if (!days.length || !window.crypto || !crypto.subtle || !window.TextEncoder) return Promise.resolve();
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey('raw', fromB64(RECORD_KEY), { name:'ECDSA', namedCurve:'P-256' }, false, ['verify']).then(function(key){
+    var good = function(text, sig){
+      var bytes;
+      try { bytes = fromB64(String(sig || '')); } catch (e) { return Promise.resolve(false); }
+      return crypto.subtle.verify({ name:'ECDSA', hash:'SHA-256' }, key, bytes, enc.encode(text)).catch(function(){ return false; });
+    };
+    var jobs = days.map(function(d){
+      var copy = {};
+      Object.keys(d).forEach(function(k){ if (k !== 'sig') copy[k] = d[k]; });
+      return good(canonical(copy), d.sig).then(function(ok){ var day = DAYS.get(d.date); if (day && !ok) day.edited = true; });
+    });
+    jobs.push(good(canonical({ since:rec.since, days:days.map(function(d){ return [d.date, d.sig]; }) }), rec.seal).then(function(ok){ SEAL.broken = !ok; }));
+    return Promise.all(jobs).then(function(){ SEAL.checked = true; });
+  }).catch(function(){ /* a browser that cannot do this check shows the record as it is */ });
+}
 function load(rec){
   DAYS = new Map(); FIRST = TODAY; BEST = { n:0, from:null, to:null }; CUR = 0;
   LIVE = rec && rec.live && rec.live.title && rec.live.endsAt ? rec.live : null;
@@ -541,7 +576,7 @@ function load(rec){
     if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date || '') || d.date > TODAY) return;
     var day = { date:d.date, carry:d.carry && d.carry.goals && d.carry.goals.length ? d.carry : null, closed:Array.isArray(d.closed) ? d.closed.slice() : [] };
     day.sessions = (d.sessions || []).map(function(x){
-      return { title:x.title || 'Study session', start:x.start || '', planned:+x.planned || 0, focus:+x.focus || 0, over:+x.over || 0, live:!!x.live, clockOut:x.clockOut || '',
+      return { title:x.title || 'Study session', start:x.start || '', planned:+x.planned || 0, focus:+x.focus || 0, over:+x.over || 0, live:!!x.live, clockOut:x.clockOut || '', released:!!x.released,
         goals:(x.goals || []).map(function(g){ return { text:g.text || '', status:/^(intime|late|putoff|open)$/.test(g.status) ? g.status : 'open', at:g.at, lateMin:g.lateMin, after:g.after }; }),
         closed:Array.isArray(x.closed) ? x.closed : [] };
     });
@@ -636,6 +671,7 @@ function dayBtn(d, i, cur, firstShown, lastShown){
   }
   if (future) cls += ' future';
   if (d === TODAY) cls += ' today';
+  if (day && day.edited) cls += ' edited';
   var lab = fmtLong(d) + '. ' + (d < FIRST ? 'Before the record started.' : future ? 'Not yet.' : day ? moodLine(day) + '. ' + (day.c.set ? day.c.intime + ' of ' + day.c.set + ' goals in time.' : day.carried.length + ' goals still open.') : 'Day off.');
   return '<button type="button" class="' + cls + '" style="--i:' + i + '" data-date="' + d + '"' + (future ? ' disabled' : '') + (cur ? ' aria-current="date"' : '') + ' aria-label="' + esc(lab) + '">' + dot(mood, future ? 'future' : '', parse(d).getDate()) + '</button>';
 }
@@ -658,20 +694,22 @@ function renderYear(){
   return h + '</div>';
 }
 function closedLi(x){
-  var how = x.how === 'tab' ? 'tab closed' : 'minimised', extra = x.times > 1 ? ', ' + x.times + ' times in a row' : '';
-  var chip = x.verdict === 'yes' ? '<span class="chip yes">Allowed</span>' : x.verdict === 'no' ? '<span class="chip no">Not allowed</span>' : x.verdict === 'none' ? '<span class="chip na">No reason given</span>' : '';
+  var how = x.how === 'tab' ? 'tab closed' : x.how === 'warned' ? 'warned' : 'minimised', extra = x.times > 1 ? ', ' + x.times + ' times in a row' : '';
+  var chip = x.back ? '' : x.verdict === 'yes' ? '<span class="chip yes">Allowed</span>' : x.verdict === 'no' ? '<span class="chip no">Not allowed</span>' : x.verdict === 'none' ? '<span class="chip na">No reason given</span>' : '';
   if (x.back) chip += '<span class="chip cost">Went back anyway</span>';
-  return '<li><span class="t">' + x.t + '</span><span><b>' + esc(x.what) + '</b>, ' + how + extra + (x.reason ? '<br><q>' + esc(x.reason) + '</q>' : '') + ' ' + chip + '</span></li>';
+  return '<li><span class="t">' + esc(x.t || '') + '</span><span><b>' + esc(x.what) + '</b>' + (x.note ? ' (' + esc(x.note) + ')' : '') + ', ' + how + extra
+    + (x.reason ? '<br><q>' + esc(x.reason) + '</q>' : '') + ' ' + chip + (x.said && !x.back ? '<span class="said">' + esc(x.said) + '</span>' : '') + '</span></li>';
 }
 function renderDay(){
   var mon = addDays(curDay, -dow(curDay)), h = '<div class="ribbon">', i, day = DAYS.get(curDay);
   for (i=0;i<7;i++) h += dayBtn(addDays(mon,i), i, addDays(mon,i) === curDay);
   h += '</div>';
-  h += '<div class="dhead">' + dot(day ? day.mood : null, 'big', '') + '<div><h4>' + moodLine(day) + '</h4><p>';
+  h += '<div class="dhead">' + dot(day ? day.mood : null, 'big', '') + '<div><h4>' + moodLine(day) + (day && day.edited ? '<span class="tag bad">edited by hand</span>' : '') + '</h4><p>';
   if (!day) h += 'No session this day.';
   else if (day.c.set) h += day.c.intime + ' of ' + day.c.set + ' goals done in time' + (day.c.late ? ', ' + day.c.late + ' late' : '') + (day.c.putoff ? ', ' + day.c.putoff + ' put off' : '') + '.';
   else if (day.carry) h += 'No new goals. ' + day.carried.length + (day.carried.length === 1 ? ' goal' : ' goals') + ' from ' + fmtShort(day.carry.from) + ' still open, none finished.';
   else h += 'No goals this day.';
+  if (day && day.edited) h += ' This day was changed after the timer wrote it. Its signature does not match.';
   h += '</p></div></div>';
   if (!day) return h;
   day.sessions.forEach(function(s){
@@ -679,7 +717,7 @@ function renderDay(){
     if (s.live) { tl = '<i class="p" style="flex:3"></i><i class="o" style="flex:7"></i>'; tk = '<span>Planned ' + hm(s.planned) + '</span><span>' + (s.clockOut ? 'Clock ran out ' + esc(s.clockOut) + '. ' : '') + 'Still open.</span>'; }
     else if (over > 0) { tl = '<i class="p" style="flex:' + s.planned + '"></i><i class="o" style="flex:' + over + '"></i>'; tk = '<span>Planned ' + hm(s.planned) + '</span><span>' + over + ' min over the clock</span>'; }
     else { tl = '<i class="p" style="flex:' + s.focus + '"></i><i class="u" style="flex:' + Math.max(0, s.planned - s.focus) + '"></i>'; tk = '<span>Planned ' + hm(s.planned) + '</span><span>Focused ' + hm(s.focus) + '</span>'; }
-    h += '<div class="sess"><h5>' + esc(s.title) + '</h5><p class="sm">' + (s.start ? 'Started ' + esc(s.start) : '') + '</p><div class="tl">' + tl + '</div><div class="tlk">' + tk + '</div><ul class="goals">' + s.goals.map(goalLi).join('') + '</ul></div>';
+    h += '<div class="sess"><h5>' + esc(s.title) + '</h5><p class="sm">' + (s.start ? 'Started ' + esc(s.start) : '') + (s.released ? '. Ended by an admin release, not by finishing.' : '') + '</p><div class="tl">' + tl + '</div><div class="tlk">' + tk + '</div><ul class="goals">' + s.goals.map(goalLi).join('') + '</ul></div>';
   });
   if (day.carry) h += '<div class="sess"><h5>' + esc(day.carry.title || 'Study session') + ', still running</h5><p class="sm">Started ' + fmtShort(day.carry.from) + (day.carry.start ? ', ' + esc(day.carry.start) : '') + '. The session cannot end until these have proof.</p><ul class="goals">' + day.carried.map(function(t){ return goalLi({ text:t, status:'open' }); }).join('') + '</ul></div>';
   h += '<h5 class="sub-h">What distracted me</h5>';
@@ -712,10 +750,11 @@ function renderStats(){
 }
 function renderNow(){
   if (!DAYS.size && !LIVE) return '<div class="tile wide"><div class="d">Nothing recorded yet. The record starts with my next study session.</div></div>';
+  var warn = SEAL.broken ? '<div class="tile wide warn"><div class="d">Days in this record were added or removed by hand. The timer\u2019s seal does not match.</div></div>' : '';
   var fl = '<svg class="flame-ic" viewBox="-14 -32 28 36" aria-hidden="true"><path d="M0 2C-13 -4 -12 -19 -2 -30C-3 -22 3 -20 4 -27C12 -18 13 -5 0 2Z" fill="' + (CUR >= 3 ? 'var(--m-fire)' : 'var(--ink-3)') + '"/></svg>', h = '';
   if (LIVE) h += '<div class="tile"><div class="k"><span class="dot-live"></span>In a session right now</div><div class="v"><span id="over"></span></div><div class="fuse" aria-hidden="true"><span class="burnt"></span><span class="smoke"></span><span class="smoke"></span><span class="emb"></span></div><div class="d"><span id="over-l">past the clock</span> on <b>' + esc(LIVE.title) + '</b>.' + (LIVE.goalsTotal ? ' ' + (LIVE.goalsDone || 0) + ' of ' + LIVE.goalsTotal + ' goals done.' : '') + '</div></div>';
   var best = !BEST.n ? 'No streak yet.' : 'Best so far: ' + BEST.n + (BEST.n === 1 ? ' day, ' + fmtShort(BEST.to) : ' days, ' + fmtShort(BEST.from) + ' to ' + fmtShort(BEST.to)) + '.';
-  return h + '<div class="tile"><div class="k">' + fl + 'Streak</div><div class="v">' + CUR + (CUR === 1 ? ' day' : ' days') + '</div><div class="d">' + best + '</div></div>';
+  return warn + h + '<div class="tile"><div class="k">' + fl + 'Streak</div><div class="v">' + CUR + (CUR === 1 ? ' day' : ' days') + '</div><div class="d">' + best + '</div></div>';
 }
 function countUp(el){
   $$('[data-n]', el).forEach(function(n){
@@ -747,6 +786,7 @@ function popHTML(d){
   var f = [];
   if (day.planned) f.push('Planned ' + hm(day.planned));
   if (day.closed.length) f.push(day.closed.length + (day.closed.length === 1 ? ' distraction' : ' distractions'));
+  if (day.edited) f.push('edited by hand');
   return h + (f.length ? '<div class="pf">' + f.join(', ') + '</div>' : '');
 }
 function showPop(el){
@@ -884,6 +924,13 @@ route();
 fetch('focus/record.json', { cache:'no-store' }).then(function(r){ if (!r.ok) throw new Error('record ' + r.status); return r.json(); }).then(function(rec){
   load(rec); refreshTop();
   if (!$('#tab-focus').hidden) render();
+  return checkSeals(rec).then(function(){
+    var any = SEAL.broken;
+    DAYS.forEach(function(d){ if (d.edited) any = true; });
+    if (!any) return;
+    refreshTop();
+    if (!$('#tab-focus').hidden) render();
+  });
 }).catch(function(){
   $('#now').innerHTML = '<div class="tile wide"><div class="d">The record did not load. Reload the page to try again.</div></div>';
 });
