@@ -1,10 +1,10 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-07T19:39:27+09:00",
+ "updated": "2026-12-08T00:00:06+09:00",
  "live": {
   "title": "Finals Study",
-  "endsAt": 1796643567477,
+  "endsAt": 1796644632338,
   "goalsDone": 0,
   "goalsTotal": 1
  },
@@ -32,7 +32,7 @@
      "title": "Finals Study",
      "start": "19:39",
      "planned": 60,
-     "focus": 0,
+     "focus": 165,
      "over": 0,
      "goals": [
       {
@@ -40,9 +40,19 @@
        "status": "open"
       }
      ],
-     "closed": [],
+     "closed": [
+      {
+       "t": "20:33",
+       "what": "Instagram",
+       "how": "tab",
+       "note": "scrolling Instagram in Edge browser",
+       "verdict": "none",
+       "said": "Left closed."
+      }
+     ],
      "live": true,
-     "stills": 0
+     "clockOut": "20:57",
+     "stills": 330
     }
    ],
    "clips": [
@@ -53,10 +63,31 @@
      "frames": 113,
      "bytes": 349861,
      "sha": "75daaaf255510d83388125cb4d368934e8436ab49e483d174fa40c311b5819a1"
+    },
+    {
+     "file": "clips/2026-12-07-1939.mp4",
+     "at": "19:39",
+     "sec": 27.5,
+     "frames": 330,
+     "bytes": 1002600,
+     "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "i3rSo7QJI+rrB3lHi2TiHrxlmTQ8L3Ge0Pj+ntTnKBCQfqQajklWtQmKakuvNUDi+E6SUdtMeKKNrrMvPUfz5A=="
+   "sig": "eWt4H4e2vA7c82JppnczEe30W6fgwoJPEZn+2SDzWA/uSQyMyEkVqr9V9xKRqTdD7xcZIFTWxvel4ZcwqrCaoA=="
+  },
+  {
+   "date": "2026-12-08",
+   "sessions": [],
+   "carry": {
+    "title": "Finals Study",
+    "from": "2026-12-07",
+    "start": "19:39",
+    "goals": [
+     "Finish Ch.6 (Sections 6.5 ~ 6.8) Cornell"
+    ]
+   },
+   "sig": "RJW6S09jPP1zBCxPjTO9i+iCr0iz5KukgJS3+SB5iw4fmvlGSXwj5WTh0UXFIPAfhCF4khmtGEFbVHIZOBb9iw=="
   }
  ],
- "seal": "G9a16EqcTza1kF/B+e/VIlQT1GgLEPPpcB1JVcH5sghTxIRpZcxijphHiSBDZlSrB6B1Ccd3DRN9cZ+dd+oRsQ=="
+ "seal": "fczPQLf6CQbYz0FcING2xU/p2ov6I+R082orjjd1qpoOsmkIAYcY0GFXGMUq5DU7V0y19Icg22lUeAwgSc1puw=="
 }
