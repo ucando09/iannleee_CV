@@ -1,10 +1,10 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-08T00:00:06+09:00",
+ "updated": "2026-12-08T11:05:39+09:00",
  "live": {
   "title": "Finals Study",
-  "endsAt": 1796644632338,
+  "endsAt": 1796699139340,
   "goalsDone": 0,
   "goalsTotal": 1
  },
@@ -32,12 +32,13 @@
      "title": "Finals Study",
      "start": "19:39",
      "planned": 60,
-     "focus": 165,
+     "focus": 166,
      "over": 0,
      "goals": [
       {
        "text": "Finish Ch.6 (Sections 6.5 ~ 6.8) Cornell",
-       "status": "open"
+       "status": "putoff",
+       "after": 1
       }
      ],
      "closed": [
@@ -50,9 +51,7 @@
        "said": "Left closed."
       }
      ],
-     "live": true,
-     "clockOut": "20:57",
-     "stills": 330
+     "stills": 331
     }
    ],
    "clips": [
@@ -73,21 +72,30 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "eWt4H4e2vA7c82JppnczEe30W6fgwoJPEZn+2SDzWA/uSQyMyEkVqr9V9xKRqTdD7xcZIFTWxvel4ZcwqrCaoA=="
+   "sig": "T7QFqNnHCIu9BsQKujjDbVa6cUtbFW7kmTobt7+3f2zc+9ZeVLgGIDQx3ShOagJzFXU/KxyiPC9icmp6vJJVXA=="
   },
   {
    "date": "2026-12-08",
-   "sessions": [],
-   "carry": {
-    "title": "Finals Study",
-    "from": "2026-12-07",
-    "start": "19:39",
-    "goals": [
-     "Finish Ch.6 (Sections 6.5 ~ 6.8) Cornell"
-    ]
-   },
-   "sig": "RJW6S09jPP1zBCxPjTO9i+iCr0iz5KukgJS3+SB5iw4fmvlGSXwj5WTh0UXFIPAfhCF4khmtGEFbVHIZOBb9iw=="
+   "sessions": [
+    {
+     "title": "Finals Study",
+     "start": "11:05",
+     "planned": 60,
+     "focus": 0,
+     "over": 0,
+     "goals": [
+      {
+       "text": "Ch.7 Finish Cornell",
+       "status": "open"
+      }
+     ],
+     "closed": [],
+     "live": true,
+     "stills": 0
+    }
+   ],
+   "sig": "C7y5EvcIdh1Te5ZQN18cd6ogAAt7Ln4R7Y7vwBZuhJrinrKA2Cg5Un6XEqkuLoO/jOHlR+9VAwQGnqJGq54K7g=="
   }
  ],
- "seal": "fczPQLf6CQbYz0FcING2xU/p2ov6I+R082orjjd1qpoOsmkIAYcY0GFXGMUq5DU7V0y19Icg22lUeAwgSc1puw=="
+ "seal": "AmaEDjsOD4wfXOHLJ6s/5iH2p+AIrc+i5SY4B5YHV7mc5qc9epF+teYUSs2alu4XDi+POvF12MjxQl5msuP1bw=="
 }
