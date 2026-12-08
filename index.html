@@ -749,10 +749,11 @@ function renderYear(){
 }
 function closedLi(x){
   var how = x.how === 'tab' ? 'tab closed' : x.how === 'warned' ? 'warned' : 'minimised', extra = x.times > 1 ? ', ' + x.times + ' times in a row' : '';
-  var chip = x.back ? '' : x.verdict === 'yes' ? '<span class="chip yes">Allowed</span>' : x.verdict === 'no' ? '<span class="chip no">Not allowed</span>' : x.verdict === 'none' ? '<span class="chip na">No reason given</span>' : '';
-  if (x.back) chip += '<span class="chip cost">Went back anyway</span>';
+  var answer = x.verdict === 'yes' ? '<span class="chip yes">Allowed</span>' : x.verdict === 'no' ? '<span class="chip no">Not allowed</span>' : x.verdict === 'none' ? '<span class="chip na">No reason given</span>' : '';
+  // a "went back" line has an answer of its own only when a reason was given after it
+  var chip = x.back ? '<span class="chip cost">Went back anyway</span>' + (x.reason ? answer : '') : answer;
   return '<li><span class="t">' + esc(x.t || '') + '</span><span><b>' + esc(x.what) + '</b>' + (x.note ? ' (' + esc(x.note) + ')' : '') + ', ' + how + extra
-    + (x.reason ? '<br><q>' + esc(x.reason) + '</q>' : '') + ' ' + chip + (x.said && !x.back ? '<span class="said">' + esc(x.said) + '</span>' : '') + '</span></li>';
+    + (x.reason ? '<br><q>' + esc(x.reason) + '</q>' : '') + ' ' + chip + (x.said && (!x.back || x.reason) ? '<span class="said">' + esc(x.said) + '</span>' : '') + '</span></li>';
 }
 /* The day's time-lapse: one still every half minute while the clock ran. Nothing is fetched until
    someone points at the frame or presses play, so a year of clips costs a visitor nothing. */
