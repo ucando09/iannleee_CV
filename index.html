@@ -251,6 +251,13 @@ h1,h2,h3{text-wrap:balance}
 .lapse-play:active{transform:scale(.96)}
 .lapse-frame.loading .lapse-play{animation:lapse-wait 1s ease-in-out infinite alternate}
 .lapse-frame.playing .lapse-play{display:none}
+.place{white-space:nowrap;color:inherit}
+.pin-ic{width:11px;height:11px;flex:none;margin-right:3px;vertical-align:-1px;opacity:.7}
+a.place{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+a.place:hover{color:var(--coral-text);text-decoration-color:currentColor}
+.lapse-place{position:absolute;left:10px;top:10px;z-index:1;display:inline-flex;align-items:center;gap:4px;max-width:calc(100% - 20px);padding:3px 10px 3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font-size:12.5px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.lapse-place .pin-ic{margin-right:0;vertical-align:0;opacity:.8}
+.lapse-frame.has-video .lapse-place{border-color:transparent;background:rgba(0,0,0,.55);color:#fff}
 .lapse-bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:1}
 .lapse-bar b{display:block;height:100%;width:0;background:var(--coral)}
 .lapse figcaption,.lapse-note{color:var(--ink-2);font-size:14.5px;max-width:52ch}
@@ -586,9 +593,29 @@ function checkSeals(rec){
     return Promise.all(jobs).then(function(){ SEAL.checked = true; });
   }).catch(function(){ /* a browser that cannot do this check shows the record as it is */ });
 }
+/* Where a session was: the names he gave his places. A place he saved with a map pin also has a
+   point; home is a name and nothing else. Anything that is not a name (and a sane point) is dropped. */
+function placeOf(w){
+  if (!w || typeof w.name !== 'string' || !w.name.trim()) return null;
+  var o = { name:w.name.trim().slice(0, 40), at:typeof w.at === 'string' ? w.at : '' };
+  if (typeof w.lat === 'number' && typeof w.lon === 'number' && isFinite(w.lat) && isFinite(w.lon) && Math.abs(w.lat) <= 90 && Math.abs(w.lon) <= 180) { o.lat = w.lat; o.lon = w.lon; }
+  return o;
+}
+function placesOf(list){
+  var out = [];
+  (Array.isArray(list) ? list : []).forEach(function(w){ var o = placeOf(w); if (o && !(out.length && out[out.length - 1].name === o.name)) out.push(o); });
+  return out;
+}
+var PIN_IC = '<svg class="pin-ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.2A4.8 4.8 0 0 0 3.2 6c0 3.4 4.8 8.8 4.8 8.8s4.8-5.4 4.8-8.8A4.8 4.8 0 0 0 8 1.2zm0 6.6A1.8 1.8 0 1 1 8 4.2a1.8 1.8 0 0 1 0 3.6z" fill="currentColor"/></svg>';
+function placeHTML(w){
+  if (w.lat == null) return '<span class="place">' + PIN_IC + esc(w.name) + '</span>';
+  return '<a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=' + w.lat + '%2C' + w.lon + '" target="_blank" rel="noopener noreferrer" title="Open ' + esc(w.name) + ' in Google Maps">' + PIN_IC + esc(w.name) + '</a>';
+}
+function placesHTML(list){ return list.map(placeHTML).join(', then '); }
 function load(rec){
   DAYS = new Map(); FIRST = TODAY; BEST = { n:0, from:null, to:null }; CUR = 0;
   LIVE = rec && rec.live && rec.live.title && rec.live.endsAt ? rec.live : null;
+  if (LIVE) LIVE.place = placeOf(LIVE.where);
   ((rec && rec.days) || []).forEach(function(d){
     if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d.date || '') || d.date > TODAY) return;
     var day = { date:d.date, carry:d.carry && d.carry.goals && d.carry.goals.length ? d.carry : null, closed:Array.isArray(d.closed) ? d.closed.slice() : [] };
@@ -596,11 +623,14 @@ function load(rec){
     day.clips = (Array.isArray(d.clips) ? d.clips : []).map(function(c){
       if (c && c.removed) return { removed:true, at:c.at || '' };
       if (!c || !/^clips\/[0-9a-z-]+\.(mp4|webm)$/.test(c.file || '') || !/^[0-9a-f]{64}$/.test(c.sha || '')) return null;
-      return { file:c.file, sha:c.sha, at:c.at || '', sec:+c.sec || 0 };
+      return { file:c.file, sha:c.sha, at:c.at || '', sec:+c.sec || 0,
+        where:(Array.isArray(c.where) ? c.where : []).filter(function(n){ return typeof n === 'string' && n.trim(); }).map(function(n){ return n.trim().slice(0, 40); }) };
     }).filter(Boolean);
+    day.carryWhere = placesOf(d.carry && d.carry.where);
     day.sessions = (d.sessions || []).map(function(x){
       return { title:x.title || 'Study session', start:x.start || '', planned:+x.planned || 0, focus:+x.focus || 0, over:+x.over || 0, live:!!x.live, clockOut:x.clockOut || '', released:!!x.released,
         stills:typeof x.stills === 'number' ? x.stills : null,
+        where:placesOf(x.where),
         goals:(x.goals || []).map(function(g){ return { text:g.text || '', status:/^(intime|late|putoff|open)$/.test(g.status) ? g.status : 'open', at:g.at, lateMin:g.lateMin, after:g.after }; }),
         closed:Array.isArray(x.closed) ? x.closed : [] };
     });
@@ -728,12 +758,19 @@ function closedLi(x){
    someone points at the frame or presses play, so a year of clips costs a visitor nothing. */
 var PLAY_IC = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.6v14.8a1 1 0 0 0 1.5.86l12.4-7.4a1 1 0 0 0 0-1.72L5.5 1.74A1 1 0 0 0 4 2.6z" fill="currentColor"/></svg>';
 function lapseClips(day){ return (day && day.clips || []).filter(function(c){ return !c.removed; }); }
+/* The names of the places a set of clips was filmed at, in order, each once. */
+function lapsePlaces(clips){
+  var names = [];
+  clips.forEach(function(c){ (c.where || []).forEach(function(n){ if (names.indexOf(n) < 0) names.push(n); }); });
+  return names.join(' \u2192 ');
+}
 function lapseHTML(day){
   var clips = lapseClips(day), gone = day.clips.length - clips.length;
   var filmed = day.sessions.some(function(s){ return s.stills != null; });
   if (clips.length) {
     var sec = Math.max(1, Math.round(clips.reduce(function(a, c){ return a + c.sec; }, 0)));
-    return '<figure class="lapse" data-lapse="' + day.date + '"><div class="lapse-frame"><button type="button" class="lapse-play" aria-label="Play the time-lapse of this day, ' + sec + ' seconds">' + PLAY_IC + '</button><span class="lapse-bar" aria-hidden="true"><b></b></span></div><figcaption>Time-lapse of the day, ' + sec + ' s. One still every 30 seconds while the clock ran.' + (gone ? ' Part of it was taken down.' : '') + '<span class="lapse-msg" role="status"></span></figcaption></figure>';
+    var at = lapsePlaces(clips);
+    return '<figure class="lapse" data-lapse="' + day.date + '"><div class="lapse-frame">' + (at ? '<span class="lapse-place">' + PIN_IC + '<span>' + esc(at) + '</span></span>' : '') + '<button type="button" class="lapse-play" aria-label="Play the time-lapse of this day, ' + sec + ' seconds">' + PLAY_IC + '</button><span class="lapse-bar" aria-hidden="true"><b></b></span></div><figcaption>Time-lapse of the day, ' + sec + ' s. One still every 30 seconds while the clock ran.' + (gone ? ' Part of it was taken down.' : '') + '<span class="lapse-msg" role="status"></span></figcaption></figure>';
   }
   if (gone) return '<p class="lapse-note">The time-lapse of this day was taken down.</p>';
   if (!filmed) return '';
@@ -770,7 +807,9 @@ function lapseToggle(fig){
     v.addEventListener('timeupdate', function(){ bar.style.width = Math.min(100, (v.lapseBefore + v.currentTime) / v.lapseTotal * 100) + '%'; });
     v.addEventListener('ended', function(){ if (v.lapseNext) v.lapseNext(); });
     frame.insertBefore(v, frame.firstChild);
+    frame.classList.add('has-video');
   }
+  var pill = $('.lapse-place span', frame), all = lapsePlaces(clips);
   v.lapseTotal = total; msg.textContent = '';
   var fail = function(e){
     if (run !== LAPSE.run) return;
@@ -779,13 +818,14 @@ function lapseToggle(fig){
   };
   var next = function(){
     if (run !== LAPSE.run || !document.contains(fig)) return;
-    if (i >= clips.length) { frame.classList.remove('playing'); bar.style.width = '100%'; return; }
+    if (i >= clips.length) { frame.classList.remove('playing'); bar.style.width = '100%'; if (pill) pill.textContent = all; return; }
     var c = clips[i];
     frame.classList.add('loading');
     lapseFetch(c).then(function(url){
       if (run !== LAPSE.run || !document.contains(fig)) return;
       v.lapseBefore = before; v.lapseNext = function(){ before += c.sec; i++; next(); };
       v.src = url;
+      if (pill) pill.textContent = lapsePlaces([c]) || all;                 // the place of the clip that is playing
       frame.classList.remove('loading'); frame.classList.add('playing');
       var p = v.play(); if (p && p.catch) p.catch(function(){ frame.classList.remove('playing'); });
     }).catch(fail);
@@ -810,9 +850,9 @@ function renderDay(){
     if (s.live) { tl = '<i class="p" style="flex:3"></i><i class="o" style="flex:7"></i>'; tk = '<span>Planned ' + hm(s.planned) + '</span><span>' + (s.clockOut ? 'Clock ran out ' + esc(s.clockOut) + '. ' : '') + 'Still open.</span>'; }
     else if (over > 0) { tl = '<i class="p" style="flex:' + s.planned + '"></i><i class="o" style="flex:' + over + '"></i>'; tk = '<span>Planned ' + hm(s.planned) + '</span><span>' + over + ' min over the clock</span>'; }
     else { tl = '<i class="p" style="flex:' + s.focus + '"></i><i class="u" style="flex:' + Math.max(0, s.planned - s.focus) + '"></i>'; tk = '<span>Planned ' + hm(s.planned) + '</span><span>Focused ' + hm(s.focus) + '</span>'; }
-    h += '<div class="sess"><h5>' + esc(s.title) + '</h5><p class="sm">' + (s.start ? 'Started ' + esc(s.start) : '') + (s.released ? '. Ended by an admin release, not by finishing.' : '') + '</p><div class="tl">' + tl + '</div><div class="tlk">' + tk + '</div><ul class="goals">' + s.goals.map(goalLi).join('') + '</ul></div>';
+    h += '<div class="sess"><h5>' + esc(s.title) + '</h5><p class="sm">' + (s.start ? 'Started ' + esc(s.start) : '') + (s.where.length ? (s.start ? ' at ' : 'At ') + placesHTML(s.where) : '') + (s.released ? '. Ended by an admin release, not by finishing.' : '') + '</p><div class="tl">' + tl + '</div><div class="tlk">' + tk + '</div><ul class="goals">' + s.goals.map(goalLi).join('') + '</ul></div>';
   });
-  if (day.carry) h += '<div class="sess"><h5>' + esc(day.carry.title || 'Study session') + ', still running</h5><p class="sm">Started ' + fmtShort(day.carry.from) + (day.carry.start ? ', ' + esc(day.carry.start) : '') + '. The session cannot end until these have proof.</p><ul class="goals">' + day.carried.map(function(t){ return goalLi({ text:t, status:'open' }); }).join('') + '</ul></div>';
+  if (day.carry) h += '<div class="sess"><h5>' + esc(day.carry.title || 'Study session') + ', still running</h5><p class="sm">Started ' + fmtShort(day.carry.from) + (day.carry.start ? ', ' + esc(day.carry.start) : '') + '. ' + (day.carryWhere.length ? 'This day at ' + placesHTML(day.carryWhere) + '. ' : '') + 'The session cannot end until these have proof.</p><ul class="goals">' + day.carried.map(function(t){ return goalLi({ text:t, status:'open' }); }).join('') + '</ul></div>';
   h += '<h5 class="sub-h">What distracted me</h5>';
   h += day.closed.length ? '<ul class="closed">' + day.closed.map(closedLi).join('') + '</ul>' : '<p class="empty">Nothing. No distractions this day.</p>';
   return h;
@@ -845,7 +885,7 @@ function renderNow(){
   if (!DAYS.size && !LIVE) return '<div class="tile wide"><div class="d">Nothing recorded yet. The record starts with my next study session.</div></div>';
   var warn = SEAL.broken ? '<div class="tile wide warn"><div class="d">Days in this record were added or removed by hand. The timer\u2019s seal does not match.</div></div>' : '';
   var fl = '<svg class="flame-ic" viewBox="-14 -32 28 36" aria-hidden="true"><path d="M0 2C-13 -4 -12 -19 -2 -30C-3 -22 3 -20 4 -27C12 -18 13 -5 0 2Z" fill="' + (CUR >= 3 ? 'var(--m-fire)' : 'var(--ink-3)') + '"/></svg>', h = '';
-  if (LIVE) h += '<div class="tile"><div class="k"><span class="dot-live"></span>In a session right now</div><div class="v"><span id="over"></span></div><div class="fuse" aria-hidden="true"><span class="burnt"></span><span class="smoke"></span><span class="smoke"></span><span class="emb"></span></div><div class="d"><span id="over-l">past the clock</span> on <b>' + esc(LIVE.title) + '</b>.' + (LIVE.goalsTotal ? ' ' + (LIVE.goalsDone || 0) + ' of ' + LIVE.goalsTotal + ' goals done.' : '') + '</div></div>';
+  if (LIVE) h += '<div class="tile"><div class="k"><span class="dot-live"></span>In a session right now</div><div class="v"><span id="over"></span></div><div class="fuse" aria-hidden="true"><span class="burnt"></span><span class="smoke"></span><span class="smoke"></span><span class="emb"></span></div><div class="d"><span id="over-l">past the clock</span> on <b>' + esc(LIVE.title) + '</b>' + (LIVE.place ? ' at ' + placeHTML(LIVE.place) : '') + '.' + (LIVE.goalsTotal ? ' ' + (LIVE.goalsDone || 0) + ' of ' + LIVE.goalsTotal + ' goals done.' : '') + '</div></div>';
   var best = !BEST.n ? 'No streak yet.' : 'Best so far: ' + BEST.n + (BEST.n === 1 ? ' day, ' + fmtShort(BEST.to) : ' days, ' + fmtShort(BEST.from) + ' to ' + fmtShort(BEST.to)) + '.';
   return warn + h + '<div class="tile"><div class="k">' + fl + 'Streak</div><div class="v">' + CUR + (CUR === 1 ? ' day' : ' days') + '</div><div class="d">' + best + '</div></div>';
 }
