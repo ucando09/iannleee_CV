@@ -1,13 +1,8 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-09T01:05:42+09:00",
- "live": {
-  "title": "Finals Study",
-  "endsAt": 1796726394392,
-  "goalsDone": 0,
-  "goalsTotal": 1
- },
+ "updated": "2026-12-09T05:42:01+09:00",
+ "live": null,
  "days": [
   {
    "date": "2026-12-07",
@@ -72,7 +67,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "dzjrEaq3XmoKBfVKPeeM3y93oT091iF/lDxKnfv/MR2ssnhcz6aJ+MYWKl62n1+xWlGVprsFvLq0jgiEIKVCHg=="
+   "sig": "f6CfyNHuosdxJ85ld1VqI2fZOSMqnnqehHSHl6oezaeqV9D1Q7ySZ0VhtNhOzIt3ZPXJRUfyQsXv2HQ9REH7vA=="
   },
   {
    "date": "2026-12-08",
@@ -158,12 +153,13 @@
      "title": "Finals Study",
      "start": "17:54",
      "planned": 90,
-     "focus": 183,
+     "focus": 450,
      "over": 0,
      "goals": [
       {
        "text": "telecommunication engineering Ch.10 cornell",
-       "status": "open"
+       "status": "putoff",
+       "after": 1
       }
      ],
      "closed": [
@@ -176,9 +172,7 @@
        "said": "Left closed."
       }
      ],
-     "live": true,
-     "clockOut": "19:39",
-     "stills": 367
+     "stills": 899
     }
    ],
    "clips": [
@@ -199,21 +193,70 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "Nd+0UGdH4d4AlDQa+mA4Zckb4xXIKNLM2zKiWYdywQ75feEObucuuRwcifOlCdfxwUYoSG53fhMXhL1hGET9HQ=="
+   "sig": "bLfFLMKMzacsarDwEVh9z8lFrMT7VdJOjnc2qEaqGD3QcGEqKMk0yvDwkYp8Vy5kPeAani97uomX4HnO9sIZPw=="
   },
   {
    "date": "2026-12-09",
    "sessions": [],
-   "carry": {
-    "title": "Finals Study",
-    "from": "2026-12-08",
-    "start": "17:54",
-    "goals": [
-     "telecommunication engineering Ch.10 cornell"
-    ]
-   },
-   "sig": "OyCiWQWprCz2uAEgt9n4IH0VWold2P7+nE2Kn6f2HXuMFYWMgWiRMkPk/U0WnZKl03LTZqPe5UPTk6eVKnYvRw=="
+   "closed": [
+    {
+     "t": "01:33",
+     "what": "Claude",
+     "how": "min",
+     "note": "chatting with Claude about timer app",
+     "verdict": "none",
+     "said": "Left closed."
+    },
+    {
+     "t": "01:33",
+     "what": "Claude",
+     "how": "min",
+     "times": 2,
+     "note": "chatting with Claude, an AI assistant",
+     "back": true
+    },
+    {
+     "t": "01:41",
+     "what": "Claude",
+     "how": "min",
+     "note": "chatting with Claude, an AI assistant",
+     "back": true
+    },
+    {
+     "t": "01:44",
+     "what": "Claude",
+     "how": "min",
+     "note": "chatting with Claude, an AI assistant",
+     "back": true
+    },
+    {
+     "t": "02:06",
+     "what": "Applemusic",
+     "how": "min",
+     "note": "browsing Apple Music playlists",
+     "verdict": "none",
+     "said": "Left closed."
+    },
+    {
+     "t": "02:58",
+     "what": "Applemusic",
+     "how": "min",
+     "note": "listening to music in Apple Music",
+     "back": true
+    }
+   ],
+   "clips": [
+    {
+     "file": "clips/2026-12-09-0109.mp4",
+     "at": "01:09",
+     "sec": 44.3,
+     "frames": 532,
+     "bytes": 536683,
+     "sha": "3445f4e7d564d8840ba1ae6924014dc66af441fcd9913ffb5ff0fbd8bd41f042"
+    }
+   ],
+   "sig": "RlYq66hG01kLnenfdj1uicDK1Hw1Nd89Jje1oPS7h8Kt5e7DtRsDEWRtr+z5ettHUCVZpDYy70WArYDt3dNmJQ=="
   }
  ],
- "seal": "DjxLSimRzSni1kd6xzFKqlb1ub2nR+AZFfTGDVlyw+BpbOGn+xGNk7aez2MluMZyWNpW5DkJFVOuQuahjw4aFg=="
+ "seal": "A1MMQta2bHUmCAjGIde+z5jYMkzgMVieqHJbCYXMWiuk2x79XpACu8fT3VIJqnLKGLo4leHwag4E3uACrpuKlA=="
 }
