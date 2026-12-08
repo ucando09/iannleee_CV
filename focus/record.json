@@ -1,13 +1,8 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-08T11:05:39+09:00",
- "live": {
-  "title": "Finals Study",
-  "endsAt": 1796699139340,
-  "goalsDone": 0,
-  "goalsTotal": 1
- },
+ "updated": "2026-12-08T15:55:34+09:00",
+ "live": null,
  "days": [
   {
    "date": "2026-12-07",
@@ -72,7 +67,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "T7QFqNnHCIu9BsQKujjDbVa6cUtbFW7kmTobt7+3f2zc+9ZeVLgGIDQx3ShOagJzFXU/KxyiPC9icmp6vJJVXA=="
+   "sig": "/1VLXhHCXe14c0CjfgiB+GT22V7bFLOsuTaawhtCyPIhwab0CcSVj37zESOf95PnQA0ecvl20KCJhTKQ+HYHkQ=="
   },
   {
    "date": "2026-12-08",
@@ -81,21 +76,92 @@
      "title": "Finals Study",
      "start": "11:05",
      "planned": 60,
-     "focus": 0,
-     "over": 0,
+     "focus": 150,
+     "over": 230,
      "goals": [
       {
        "text": "Ch.7 Finish Cornell",
-       "status": "open"
+       "at": "15:55",
+       "status": "late",
+       "lateMin": 230
       }
      ],
-     "closed": [],
-     "live": true,
-     "stills": 0
+     "closed": [
+      {
+       "t": "14:52",
+       "what": "Google",
+       "how": "min",
+       "note": "searching GTA 6 mission guides",
+       "verdict": "none",
+       "said": "Left closed."
+      },
+      {
+       "t": "14:54",
+       "what": "iannleee-cv.vercel.app",
+       "how": "min",
+       "note": "reviewing a focus-day recap page",
+       "verdict": "none",
+       "said": "Left closed."
+      },
+      {
+       "t": "15:52",
+       "what": "Google",
+       "how": "min",
+       "note": "browsing Google Drive files in Edge",
+       "back": true
+      },
+      {
+       "t": "15:53",
+       "what": "Google",
+       "how": "min",
+       "times": 2,
+       "note": "browsing Google Drive files in Edge",
+       "back": true
+      },
+      {
+       "t": "15:53",
+       "what": "Google",
+       "how": "min",
+       "note": "browsing Google Drive files in Edge",
+       "back": true
+      },
+      {
+       "t": "15:53",
+       "what": "Google",
+       "how": "min",
+       "note": "browsing Google Drive files in Edge",
+       "back": true
+      },
+      {
+       "t": "15:54",
+       "what": "Google",
+       "how": "min",
+       "note": "browsing Google Drive files in Edge",
+       "back": true
+      },
+      {
+       "t": "15:54",
+       "what": "Google",
+       "how": "min",
+       "note": "browsing Google Drive files in Edge",
+       "back": true
+      }
+     ],
+     "stills": 302
     }
    ],
-   "sig": "C7y5EvcIdh1Te5ZQN18cd6ogAAt7Ln4R7Y7vwBZuhJrinrKA2Cg5Un6XEqkuLoO/jOHlR+9VAwQGnqJGq54K7g=="
+   "clips": [
+    {
+     "file": "clips/2026-12-08-0000.mp4",
+     "at": "00:00",
+     "sec": 25.3,
+     "frames": 303,
+     "bytes": 946144,
+     "sha": "d8dfd7dad4d960e1ba2705ab276c3527ddaee7f7e430308087925be15c21b1ef"
+    }
+   ],
+   "sig": "L1Nh+evtrNQY+ZS4cEoRcOWg+C4exgIJ0gO5D1JhcopjZVeYqKf7rD3q7UogUPQVDyGzDVS2AR1DzVfSbuBNlw=="
   }
  ],
- "seal": "AmaEDjsOD4wfXOHLJ6s/5iH2p+AIrc+i5SY4B5YHV7mc5qc9epF+teYUSs2alu4XDi+POvF12MjxQl5msuP1bw=="
+ "seal": "BYLD4OKhiLPmFeHiIHighMYnAcBJ2aiDrq0zgfUSpwGUC719qo6OhfvJ100VeZ5A+aPf2zqcPiK5z09PG7VbfQ=="
 }
