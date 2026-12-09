@@ -1,18 +1,8 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-09T18:01:59+09:00",
- "live": {
-  "title": "Finals Study",
-  "endsAt": 1796782128969,
-  "goalsDone": 0,
-  "goalsTotal": 1,
-  "where": {
-   "name": "강서구청열린도서관",
-   "lat": 37.5615,
-   "lon": 126.8231
-  }
- },
+ "updated": "2026-12-09T21:02:21+09:00",
+ "live": null,
  "days": [
   {
    "date": "2026-12-07",
@@ -77,7 +67,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "RwUwvsK4AGynNjgpEisaAl8KHJF5Krjwu61kBp7/xm1gSa/KyQCeUZWmIOfgz1j5+/f8wiNnVqAO26eHpn1JEA=="
+   "sig": "nCXCxg/ZOly+dXCaztYrRICtNtsN0koyLsTkyApskZfzrOj7ORSIxHU3qpoIfWTd2t9YRDP4ZifbKzTd5IfOJw=="
   },
   {
    "date": "2026-12-08",
@@ -203,7 +193,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "f+1x0kv5zGNHAENmzopjj5lCpsQ0Qw9cnJNv6J9P38w3LPsvjP75W279U8PTUrJaF0SDdunmIe4WV1AW72u/EQ=="
+   "sig": "ziIqR2IGD3S8aQJ9SOC4VRuCXwR57s0C1Q3uWzA9hdnpRvEz854niVd8aGlmpHyrVZtYlpB82FhLGISIe9cszw=="
   },
   {
    "date": "2026-12-09",
@@ -212,18 +202,18 @@
      "title": "Finals Study",
      "start": "09:08",
      "planned": 120,
-     "focus": 120,
-     "over": 0,
+     "focus": 298,
+     "over": 594,
      "goals": [
       {
        "text": "Ch.6 Catch-up cornell",
-       "status": "open"
+       "at": "21:02",
+       "status": "late",
+       "lateMin": 594
       }
      ],
      "closed": [],
-     "live": true,
-     "clockOut": "11:08",
-     "stills": 239,
+     "stills": 468,
      "where": [
       {
        "at": "17:33",
@@ -289,10 +279,21 @@
      "frames": 532,
      "bytes": 536683,
      "sha": "3445f4e7d564d8840ba1ae6924014dc66af441fcd9913ffb5ff0fbd8bd41f042"
+    },
+    {
+     "file": "clips/2026-12-09-0908.mp4",
+     "at": "09:08",
+     "sec": 39,
+     "frames": 468,
+     "bytes": 1466680,
+     "sha": "efdeab3bcb577b6b4f9eba0466b571af86b5de57e6309ef7d5b7f29d081a5138",
+     "where": [
+      "강서구청열린도서관"
+     ]
     }
    ],
-   "sig": "seCOwVEZZhaLCzgzGbVmfZy98DbKqdHH9AuqXSfXS/YRMjN7g0bR9VYu5bG/eWjRFkB0891wgolraKhC4Agmlg=="
+   "sig": "8fqJDNCuZH20J70EIAh9N8aiKv0R3QYnIfkepuC12twsv/eWnPbhaeuT1TE1JS8mrHwZM+QiYR6R0HXc08gBrg=="
   }
  ],
- "seal": "arfvgdqeggWF1RjNFlh3yr76Jk52PyAJv77ObKMh+/TnEti3KYtoj3ob0xbba9IikWr9+mzTuk0qIcJTeqdq9Q=="
+ "seal": "OcdqyDhqJhgwX7CuQ8lDBszqBzUYmNyrKUE78VpTaAzt0X52HZf5tVCu5b20XSa3xnZDm4GAYllAaRv8TM6D/A=="
 }
