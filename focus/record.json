@@ -1,8 +1,13 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-09T21:02:21+09:00",
- "live": null,
+ "updated": "2026-12-10T02:50:32+09:00",
+ "live": {
+  "title": "Finals Study",
+  "endsAt": 1796845832023,
+  "goalsDone": 0,
+  "goalsTotal": 3
+ },
  "days": [
   {
    "date": "2026-12-07",
@@ -67,7 +72,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "nCXCxg/ZOly+dXCaztYrRICtNtsN0koyLsTkyApskZfzrOj7ORSIxHU3qpoIfWTd2t9YRDP4ZifbKzTd5IfOJw=="
+   "sig": "t5J/K9pUnDJyFRVaUrYDHxcAJ91YiJaWlYbeyMZzsMikGlYn/cOsE+IZFRLT5lR6kSeYiVcv6mEXH+2UO4Ttvw=="
   },
   {
    "date": "2026-12-08",
@@ -193,7 +198,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "ziIqR2IGD3S8aQJ9SOC4VRuCXwR57s0C1Q3uWzA9hdnpRvEz854niVd8aGlmpHyrVZtYlpB82FhLGISIe9cszw=="
+   "sig": "zuDZLmRBp6SrUPFB71hvub7OYj3DNR2qGkysKe9XsIROF/hYyDgVIj6hRPsugOEaffhfGpy4U9pCAbaeI2I0Zg=="
   },
   {
    "date": "2026-12-09",
@@ -292,8 +297,38 @@
      ]
     }
    ],
-   "sig": "8fqJDNCuZH20J70EIAh9N8aiKv0R3QYnIfkepuC12twsv/eWnPbhaeuT1TE1JS8mrHwZM+QiYR6R0HXc08gBrg=="
+   "sig": "SCJE9xFC7cLMr113G5RAA2GoblL+fNzH1/AVm+eKShQBga9dgweqRPphjBgRbfeo2wDIZd6fbLqGpz0ZZke/5Q=="
+  },
+  {
+   "date": "2026-12-10",
+   "sessions": [
+    {
+     "title": "Finals Study",
+     "start": "02:50",
+     "planned": 120,
+     "focus": 0,
+     "over": 0,
+     "goals": [
+      {
+       "text": "Ch.6 BJT Amplifiers cornell",
+       "status": "open"
+      },
+      {
+       "text": "Ch.6 MOSFET amp PSets",
+       "status": "open"
+      },
+      {
+       "text": "6.3 cornell",
+       "status": "open"
+      }
+     ],
+     "closed": [],
+     "live": true,
+     "stills": 0
+    }
+   ],
+   "sig": "rI9kaTkEwlWIUfHjbQG8jK6gvTXiHga4fQAgVqz6jUAptE8ycTwfNOQ+WJ1qTIalkG2ReubZElOnOuqVT1qoGg=="
   }
  ],
- "seal": "OcdqyDhqJhgwX7CuQ8lDBszqBzUYmNyrKUE78VpTaAzt0X52HZf5tVCu5b20XSa3xnZDm4GAYllAaRv8TM6D/A=="
+ "seal": "i/foTyyA6CsyCLhanfUb6vXtoBkZRpHiLKi+eSLI48uTrgU9XXYRIUqLcYqnm7y1Lkydd+9kw6Sp0HnziIZDBw=="
 }
