@@ -841,12 +841,12 @@ function lapseHTML(day){
   if (clips.length) {
     var sec = Math.max(1, Math.round(clips.reduce(function(a, c){ return a + c.sec; }, 0)));
     var at = lapsePlaces(clips);
-    return '<figure class="lapse" data-lapse="' + day.date + '"><div class="lapse-frame">' + (at ? '<span class="lapse-place">' + PIN_IC + '<span>' + esc(at) + '</span></span>' : '') + '<button type="button" class="lapse-play" aria-label="Play the time-lapse of this day, ' + sec + ' seconds">' + PLAY_IC + '</button><span class="lapse-bar" aria-hidden="true"><b></b></span></div><figcaption>Time-lapse of the day, ' + sec + ' s. One still every 30 seconds while the clock ran.' + (gone ? ' Part of it was taken down.' : '') + '<span class="lapse-msg" role="status"></span></figcaption></figure>';
+    return '<figure class="lapse" data-lapse="' + day.date + '"><div class="lapse-frame">' + (at ? '<span class="lapse-place">' + PIN_IC + '<span>' + esc(at) + '</span></span>' : '') + '<button type="button" class="lapse-play" aria-label="Play the time-lapse of this day, ' + sec + ' seconds">' + PLAY_IC + '</button><span class="lapse-bar" aria-hidden="true"><b></b></span></div><figcaption>Time-lapse of the day' + (day.sessions.some(function(s){ return s.live; }) ? ' so far' : '') + ', ' + sec + ' s. One still every 30 seconds while the clock ran.' + (gone ? ' Part of it was taken down.' : '') + '<span class="lapse-msg" role="status"></span></figcaption></figure>';
   }
   if (gone) return '<p class="lapse-note">The time-lapse of this day was taken down.</p>';
   if (!filmed) return '';
   var coming = day.sessions.some(function(s){ return s.live && s.stills > 0; });
-  return '<p class="lapse-note">' + (coming ? 'The time-lapse of this day appears when the session ends.' : 'No time-lapse this day.') + '</p>';
+  return '<p class="lapse-note">' + (coming ? 'The time-lapse of this day comes in parts, about one an hour while the session runs. The first one is not up yet.' : 'No time-lapse this day.') + '</p>';
 }
 var LAPSE = { cache:{}, run:0 };
 function lapseFetch(c){
