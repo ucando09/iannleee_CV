@@ -1,10 +1,10 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-10T13:52:08+09:00",
+ "updated": "2026-12-10T18:30:26+09:00",
  "live": {
   "title": "Finals Study",
-  "endsAt": 1796846732950,
+  "endsAt": 1796848880203,
   "goalsDone": 0,
   "goalsTotal": 3,
   "where": {
@@ -77,7 +77,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "jXSkRw1nHTuJUvs+WrebX7y8NhBDWtq0RiFxBzYWgnAQg8IwMDWLGRf+VDysphGCq4qAV2Z25QIQX6s+bUDJcQ=="
+   "sig": "vvtaNUDaVuZ0CQjuZSzfeVn824cQ1px40Leo2L2/pvmYlH4vgk1TvbO3s2DVfbIU88949nrmrnsOVgnrde1JVg=="
   },
   {
    "date": "2026-12-08",
@@ -203,7 +203,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "BEqvDo2K7fs+MQaBbLpnJTS4TaedJ4Pc+picf0vLZ5mikNImAqLMAqqnaPinem6lvRSqzWROLbAHdYNnqPcBDw=="
+   "sig": "klqLUoX4cZZDQDRauOiGxZccV+d+e1fdm7HdhHIwxHu4RuwPVKllZMAaI2xE4QvQTJUl8MGkXRw58BLNGuwzjA=="
   },
   {
    "date": "2026-12-09",
@@ -229,7 +229,8 @@
        "at": "17:33",
        "name": "강서구청열린도서관",
        "lat": 37.5615,
-       "lon": 126.8231
+       "lon": 126.8231,
+       "min": 209
       }
      ]
     }
@@ -302,7 +303,7 @@
      ]
     }
    ],
-   "sig": "mXyQhaB6FmMAWdp8dgAKsKHXRDIB59OIj80Bud3cZOAOvPgTPqNmm6GQz5v2j05tFzVNspIZVezrHcfDO4JZag=="
+   "sig": "U5AzJYAKZaZbTYtId2AClDvh3M0jfNNRJ1IRIX+Q+7TDget1g54fbAg1E/LthnW9r8QnDwIUmLro7G2OPGlmZg=="
   },
   {
    "date": "2026-12-10",
@@ -311,7 +312,7 @@
      "title": "Finals Study",
      "start": "02:50",
      "planned": 120,
-     "focus": 90,
+     "focus": 325,
      "over": 0,
      "goals": [
       {
@@ -329,20 +330,34 @@
      ],
      "closed": [],
      "live": true,
-     "clockOut": "05:05",
-     "stills": 180,
+     "clockOut": "05:41",
+     "stills": 653,
      "where": [
       {
        "at": "13:52",
        "name": "강서구청열린도서관",
        "lat": 37.5615,
-       "lon": 126.8231
+       "lon": 126.8231,
+       "min": 278
       }
      ]
     }
    ],
-   "sig": "DDXy91AqvRbowrdrqnCMRvDLXQx6JxFfn3Nji2pa4NK57ydy6qnI5XiQyL/ZZOrgP3hvcewo/JxFHdZ9MRSsPw=="
+   "clips": [
+    {
+     "file": "clips/2026-12-10-0250.mp4",
+     "at": "02:50",
+     "sec": 54.4,
+     "frames": 653,
+     "bytes": 2002793,
+     "sha": "8701ae00cc2df0d33e57575e78c55779411f055a53fd19353d8959e25d74b88f",
+     "where": [
+      "강서구청열린도서관"
+     ]
+    }
+   ],
+   "sig": "98TfdaGti3L04CyGAZMbfDoWSQJHavtOFx+LRdKhxXEvs4+h/tkNad64pJ0ZeKJIaEl/n9p/bKzJmE+JqhxqkQ=="
   }
  ],
- "seal": "/OsXaITH9miltzGBxIIecL+VTTweJDasnRETFaCOr/oCH4dEo/YEgnSNTMch6N9O/rXRb2t3T3sK84IhdT6G8Q=="
+ "seal": "Hq4X1W6+acIVlozmrBJs7doBqRVvGckFQRG1FED6B9yQ7Y79u8N8QfLKWTEeQ6XgGGITiM/HuZo+lud8Wgb3Bg=="
 }
