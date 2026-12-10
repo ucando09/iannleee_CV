@@ -1,12 +1,17 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-10T02:50:32+09:00",
+ "updated": "2026-12-10T13:52:08+09:00",
  "live": {
   "title": "Finals Study",
-  "endsAt": 1796845832023,
+  "endsAt": 1796846732950,
   "goalsDone": 0,
-  "goalsTotal": 3
+  "goalsTotal": 3,
+  "where": {
+   "name": "강서구청열린도서관",
+   "lat": 37.5615,
+   "lon": 126.8231
+  }
  },
  "days": [
   {
@@ -72,7 +77,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "t5J/K9pUnDJyFRVaUrYDHxcAJ91YiJaWlYbeyMZzsMikGlYn/cOsE+IZFRLT5lR6kSeYiVcv6mEXH+2UO4Ttvw=="
+   "sig": "jXSkRw1nHTuJUvs+WrebX7y8NhBDWtq0RiFxBzYWgnAQg8IwMDWLGRf+VDysphGCq4qAV2Z25QIQX6s+bUDJcQ=="
   },
   {
    "date": "2026-12-08",
@@ -198,7 +203,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "zuDZLmRBp6SrUPFB71hvub7OYj3DNR2qGkysKe9XsIROF/hYyDgVIj6hRPsugOEaffhfGpy4U9pCAbaeI2I0Zg=="
+   "sig": "BEqvDo2K7fs+MQaBbLpnJTS4TaedJ4Pc+picf0vLZ5mikNImAqLMAqqnaPinem6lvRSqzWROLbAHdYNnqPcBDw=="
   },
   {
    "date": "2026-12-09",
@@ -297,7 +302,7 @@
      ]
     }
    ],
-   "sig": "SCJE9xFC7cLMr113G5RAA2GoblL+fNzH1/AVm+eKShQBga9dgweqRPphjBgRbfeo2wDIZd6fbLqGpz0ZZke/5Q=="
+   "sig": "mXyQhaB6FmMAWdp8dgAKsKHXRDIB59OIj80Bud3cZOAOvPgTPqNmm6GQz5v2j05tFzVNspIZVezrHcfDO4JZag=="
   },
   {
    "date": "2026-12-10",
@@ -306,7 +311,7 @@
      "title": "Finals Study",
      "start": "02:50",
      "planned": 120,
-     "focus": 0,
+     "focus": 90,
      "over": 0,
      "goals": [
       {
@@ -324,11 +329,20 @@
      ],
      "closed": [],
      "live": true,
-     "stills": 0
+     "clockOut": "05:05",
+     "stills": 180,
+     "where": [
+      {
+       "at": "13:52",
+       "name": "강서구청열린도서관",
+       "lat": 37.5615,
+       "lon": 126.8231
+      }
+     ]
     }
    ],
-   "sig": "rI9kaTkEwlWIUfHjbQG8jK6gvTXiHga4fQAgVqz6jUAptE8ycTwfNOQ+WJ1qTIalkG2ReubZElOnOuqVT1qoGg=="
+   "sig": "DDXy91AqvRbowrdrqnCMRvDLXQx6JxFfn3Nji2pa4NK57ydy6qnI5XiQyL/ZZOrgP3hvcewo/JxFHdZ9MRSsPw=="
   }
  ],
- "seal": "i/foTyyA6CsyCLhanfUb6vXtoBkZRpHiLKi+eSLI48uTrgU9XXYRIUqLcYqnm7y1Lkydd+9kw6Sp0HnziIZDBw=="
+ "seal": "/OsXaITH9miltzGBxIIecL+VTTweJDasnRETFaCOr/oCH4dEo/YEgnSNTMch6N9O/rXRb2t3T3sK84IhdT6G8Q=="
 }
