@@ -353,18 +353,18 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 
 /* ---------- where I study: a quiet paper map that glows where the hours went ---------- */
-:root{--map-land:#F3EAD7;--map-water:#C6D6D6;--map-park:#E3E3C3;--map-road:#E6D7BC;--map-road-2:#D3BE9B;--map-rail:#CBB89C;--map-label:#8A7866;--map-water-label:#6C898E;--map-halo:#FBF5E9}
+:root{--map-land:#F3EAD7;--map-water:#C6D6D6;--map-park:#E3E3C3;--map-road:#E6D7BC;--map-road-2:#D3BE9B;--map-rail:#CBB89C;--map-label:#8A7866;--map-water-label:#6C898E;--map-halo:#FBF5E9;--map-sky:#FBF5E9;--map-horizon:#F6EEDD;--map-fog:#F3EAD7;--map-roof:#FFFCF4;--map-lit-1:#FFD9A6;--map-lit-2:#FF9B55;--map-shade:#9C8566;--map-high:#FFFEF9;--map-accent:#C4AE8C;--map-beam-core:#F2641F;--map-beam-edge:#FFB64D;--map-night:0}
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--map-land:#1E1713;--map-water:#0F1D25;--map-park:#1F2219;--map-road:#31261E;--map-road-2:#47382C;--map-rail:#3B2F26;--map-label:#A39180;--map-water-label:#5E7E8B;--map-halo:#1A1411}
+  :root:not([data-theme="light"]){--map-land:#1E1713;--map-water:#0F1D25;--map-park:#1F2219;--map-road:#31261E;--map-road-2:#47382C;--map-rail:#3B2F26;--map-label:#A39180;--map-water-label:#5E7E8B;--map-halo:#1A1411;--map-sky:#15100D;--map-horizon:#2C2018;--map-fog:#1E1713;--map-roof:#3B2E26;--map-lit-1:#9A5226;--map-lit-2:#FF8E42;--map-shade:#080605;--map-high:#57463A;--map-accent:#0E0A08;--map-beam-core:#FFE3B0;--map-beam-edge:#FF6A3C;--map-night:1}
 }
-:root[data-theme="dark"]{--map-land:#1E1713;--map-water:#0F1D25;--map-park:#1F2219;--map-road:#31261E;--map-road-2:#47382C;--map-rail:#3B2F26;--map-label:#A39180;--map-water-label:#5E7E8B;--map-halo:#1A1411}
+:root[data-theme="dark"]{--map-land:#1E1713;--map-water:#0F1D25;--map-park:#1F2219;--map-road:#31261E;--map-road-2:#47382C;--map-rail:#3B2F26;--map-label:#A39180;--map-water-label:#5E7E8B;--map-halo:#1A1411;--map-sky:#15100D;--map-horizon:#2C2018;--map-fog:#1E1713;--map-roof:#3B2E26;--map-lit-1:#9A5226;--map-lit-2:#FF8E42;--map-shade:#080605;--map-high:#57463A;--map-accent:#0E0A08;--map-beam-core:#FFE3B0;--map-beam-edge:#FF6A3C;--map-night:1}
 .where{margin-top:38px}
 .where-head{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline;margin-bottom:12px}
 .where-head h3{font:600 22px/1.2 var(--font-display);margin:0}
 .where-head p{margin:0;color:var(--ink-2);font-size:15px}
 .where-cols{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:22px;align-items:start}
 .where.no-map .where-cols{grid-template-columns:minmax(0,420px)}
-.map-card{position:relative;height:430px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--map-land);box-shadow:var(--shadow);isolation:isolate}
+.map-card{position:relative;height:500px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--map-land);box-shadow:var(--shadow);isolation:isolate}
 .where.no-map .map-card{display:none}
 .map-card>.map{position:absolute;inset:0;font:inherit}
 .map-msg{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--ink-2);font-size:15px;pointer-events:none;z-index:1}
@@ -423,7 +423,7 @@ button.pl:hover,button.pl.on{background:color-mix(in srgb,var(--m-fire-2) 13%,tr
   .dhead{gap:14px}
   .dhead h4{font-size:23px}
   .tile .v{font-size:23px}
-  .map-card{height:340px}
+  .map-card{height:400px}
 }
 @media (max-width:420px){ .now{grid-template-columns:minmax(0,1fr)} }
 @media (prefers-reduced-motion:reduce){
@@ -572,7 +572,7 @@ button.pl:hover,button.pl.on{background:color-mix(in srgb,var(--m-fire-2) 13%,tr
         </div>
         <div class="where-cols">
           <div class="map-card" id="map-card">
-            <div class="map" id="map" aria-label="Map of the places I study at"></div>
+            <div class="map" id="map" aria-label="3D map of the places I study at"></div>
             <p class="map-msg" id="map-msg"></p>
             <button class="ghost map-all" type="button" id="map-all" hidden>Show all places</button>
           </div>
@@ -1246,7 +1246,7 @@ window.addEventListener('hashchange', route);
    holds a point only for those; home and every place without a pin are a name and nothing else,
    so there is nothing more this page could draw. The map library and the map itself are fetched
    only when this part of the page comes into view. */
-var MAP = { state:'idle', map:null, lib:null, pins:[], list:[], on:[], lit:false, io:null, focus:null };
+var MAP = { state:'idle', map:null, lib:null, pins:[], list:[], on:[], lit:false, io:null, focus:null, flat:false, beams:null, grow:0, arrived:false };
 function placeTotals(){
   var by = Object.create(null), order = [];
   DAYS.forEach(function(day){
@@ -1277,7 +1277,7 @@ function renderPlaces(){
   if (!list.length) return;
   box.classList.toggle('no-map', !MAP.on.length);
   var total = list.reduce(function(t, p){ return t + p.min; }, 0), max = list[0].min;
-  $('#where-sub').textContent = total > 0 ? 'Hours my timer ran at each place. The warmer the glow, the more hours.' : 'The places my timer ran at.';
+  $('#where-sub').textContent = total > 0 ? 'Hours my timer ran at each place. The taller the light, the more hours.' : 'The places my timer ran at.';
   var here = LIVE && LIVE.place ? LIVE.place.name : null;
   $('#places').innerHTML = list.map(function(p, i){
     var on = p.lat != null, tag = on ? 'button type="button"' : 'div';
@@ -1289,7 +1289,7 @@ function renderPlaces(){
       + '<span class="pl-bar" aria-hidden="true"><i style="width:' + (max > 0 ? Math.max(4, Math.round(100 * p.min / max)) : 0) + '%"></i></span>'
       + '<span class="pl-sub">' + esc(sub.join(', ')) + '</span></' + (on ? 'button' : 'div') + '></li>';
   }).join('');
-  $('#where-note').textContent = MAP.on.length ? 'Only places I chose to pin are on the map. Home is never on it.' : 'None of these places has a pin, so there is no map.';
+  $('#where-note').textContent = MAP.on.length ? 'Only places I chose to pin are on the map. Home is never on it. Buildings come from OpenStreetMap, which does not have every house.' : 'None of these places has a pin, so there is no map.';
   if (MAP.map) syncMap(); else wantMap();
 }
 function shortDate(iso){ var d = new Date(iso + 'T12:00:00'); return d.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]; }
@@ -1304,13 +1304,31 @@ function wantMap(){
   }, { rootMargin:'240px' });
   MAP.io.observe($('#map-card'));
 }
+/* The map is a small 3D model of the land: real heights for the hills, the river, streets, and
+   the buildings OpenStreetMap knows, in the colours of the page. Every pinned place has a column
+   of light standing on it, taller for more hours, and the houses around it catch its glow. */
+var DEM_TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
+var SEOUL = [126.978, 37.5665];
+function mapWeights(){
+  var max = MAP.on.reduce(function(m, p){ return Math.max(m, p.min); }, 0);
+  return MAP.on.map(function(p){ return max > 0 ? .34 + .66 * Math.sqrt(p.min / max) : .6; });
+}
+/* Colour of a building: paper, warming to ember the closer it stands to a place I study at. */
+function litColor(c){
+  var w = mapWeights(), terms = MAP.on.map(function(p, i){ return ['/', ['distance', { type:'Point', coordinates:[p.lon, p.lat] }], 240 + 520 * w[i]]; });
+  if (!terms.length) return c('--map-roof');
+  return ['interpolate', ['linear'], ['min'].concat(terms).concat([4]), 0, c('--map-lit-2'), .3, c('--map-lit-1'), 1, c('--map-roof')];
+}
 function mapStyle(){
   var cs = getComputedStyle(root), c = function(n){ return cs.getPropertyValue(n).trim(); };
   var name = ['coalesce', ['get', 'name_en'], ['get', 'name:latin'], ['get', 'name']];
   var open = ['!=', ['get', 'brunnel'], 'tunnel'], round = { 'line-cap':'round', 'line-join':'round' };
-  return {
+  var dem = function(){ return { type:'raster-dem', tiles:[DEM_TILES], encoding:'terrarium', tileSize:256, maxzoom:11, attribution:'Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Tilezen, SRTM and others</a>' }; };
+  var style = {
     version:8,
     glyphs:'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+    light:{ anchor:'viewport', position:[1.3, 225, 48], color:'#ffffff', intensity:.3 },
+    sky:{ 'sky-color':c('--map-sky'), 'horizon-color':c('--map-horizon'), 'fog-color':c('--map-fog'), 'sky-horizon-blend':.8, 'horizon-fog-blend':.6, 'fog-ground-blend':.55, 'atmosphere-blend':0 },
     sources:{
       land:{ type:'vector', url:'https://tiles.openfreemap.org/planet' },
       study:{ type:'geojson', data:{ type:'FeatureCollection', features:mapFeatures() } }
@@ -1322,36 +1340,119 @@ function mapStyle(){
       { id:'water', type:'fill', source:'land', 'source-layer':'water', filter:open, paint:{ 'fill-color':c('--map-water') } },
       { id:'stream', type:'line', source:'land', 'source-layer':'waterway', filter:open, layout:round, paint:{ 'line-color':c('--map-water'), 'line-width':['interpolate', ['linear'], ['zoom'], 9, .6, 15, 3] } },
       { id:'street', type:'line', source:'land', 'source-layer':'transportation', minzoom:11.5, filter:['all', ['match', ['get', 'class'], ['secondary', 'tertiary', 'minor'], true, false], open], layout:round,
-        paint:{ 'line-color':c('--map-road'), 'line-width':['interpolate', ['linear'], ['zoom'], 11.5, .4, 15, 2.4] } },
+        paint:{ 'line-color':c('--map-road'), 'line-width':['interpolate', ['linear'], ['zoom'], 11.5, .4, 15, 2.4, 17, 7] } },
       { id:'rail', type:'line', source:'land', 'source-layer':'transportation', minzoom:10, filter:['all', ['==', ['get', 'class'], 'rail'], open],
         paint:{ 'line-color':c('--map-rail'), 'line-width':['interpolate', ['linear'], ['zoom'], 10, .5, 15, 1.4], 'line-dasharray':[3, 2] } },
       { id:'road', type:'line', source:'land', 'source-layer':'transportation', filter:['all', ['match', ['get', 'class'], ['motorway', 'trunk', 'primary'], true, false], open], layout:round,
-        paint:{ 'line-color':c('--map-road-2'), 'line-width':['interpolate', ['linear'], ['zoom'], 7, .4, 11, 1.1, 15, 3.8] } },
-      // the glow: a wide soft bloom, and a tighter ember inside it
+        paint:{ 'line-color':c('--map-road-2'), 'line-width':['interpolate', ['linear'], ['zoom'], 7, .4, 11, 1.1, 15, 3.8, 17, 10] } },
+      // the glow on the ground: a wide soft bloom, and a tighter ember inside it
       { id:'bloom', type:'heatmap', source:'study', paint:{
         'heatmap-weight':['get', 'w'],
-        'heatmap-intensity':2.4,
-        'heatmap-radius':['interpolate', ['exponential', 1.5], ['zoom'], 7, 34, 10, 84, 12, 136, 14, 210, 15, 260],
-        'heatmap-color':['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,190,80,0)', .08, 'rgba(255,208,104,.14)', .3, 'rgba(255,186,74,.30)', .6, 'rgba(255,160,56,.44)', 1, 'rgba(250,132,42,.56)'],
+        'heatmap-intensity':2.2,
+        'heatmap-radius':['interpolate', ['exponential', 1.5], ['zoom'], 7, 30, 10, 70, 12, 110, 14, 170, 16, 240],
+        'heatmap-color':['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,190,80,0)', .08, 'rgba(255,208,104,.12)', .3, 'rgba(255,186,74,.26)', .6, 'rgba(255,160,56,.38)', 1, 'rgba(250,132,42,.5)'],
         'heatmap-opacity':MAP.lit ? 1 : 0,
         'heatmap-opacity-transition':{ duration:reduce ? 0 : 1800, delay:reduce ? 0 : 150 } } },
       { id:'heat', type:'heatmap', source:'study', paint:{
         'heatmap-weight':['get', 'w'],
         'heatmap-intensity':['interpolate', ['linear'], ['zoom'], 8, 1.7, 14, 2],
-        'heatmap-radius':['interpolate', ['exponential', 1.5], ['zoom'], 7, 14, 10, 34, 12, 56, 14, 92, 15, 120],
-        'heatmap-color':['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,170,60,0)', .15, 'rgba(255,186,70,.4)', .45, 'rgba(255,146,44,.7)', .75, 'rgba(242,100,31,.86)', 1, 'rgba(228,87,46,.95)'],
+        'heatmap-radius':['interpolate', ['exponential', 1.5], ['zoom'], 7, 12, 10, 28, 12, 44, 14, 70, 16, 100],
+        'heatmap-color':['interpolate', ['linear'], ['heatmap-density'], 0, 'rgba(255,170,60,0)', .15, 'rgba(255,186,70,.36)', .45, 'rgba(255,146,44,.62)', .75, 'rgba(242,100,31,.8)', 1, 'rgba(228,87,46,.9)'],
         'heatmap-opacity':MAP.lit ? 1 : 0,
         'heatmap-opacity-transition':{ duration:reduce ? 0 : 1300, delay:reduce ? 0 : 500 } } },
+      { id:'houses', type:'fill-extrusion', source:'land', 'source-layer':'building', minzoom:13, filter:['!=', ['get', 'hide_3d'], true], paint:{
+        'fill-extrusion-color':litColor(c),
+        'fill-extrusion-height':['interpolate', ['linear'], ['zoom'], 13, 0, 13.7, ['coalesce', ['get', 'render_height'], 6]],
+        'fill-extrusion-base':['interpolate', ['linear'], ['zoom'], 13, 0, 13.7, ['coalesce', ['get', 'render_min_height'], 0]],
+        'fill-extrusion-vertical-gradient':true, 'fill-extrusion-opacity':1 } },
       { id:'water-name', type:'symbol', source:'land', 'source-layer':'water_name', minzoom:9,
         layout:{ 'text-field':name, 'text-font':['Noto Sans Italic'], 'text-size':12, 'symbol-placement':'line', 'text-letter-spacing':.08 },
         paint:{ 'text-color':c('--map-water-label'), 'text-halo-color':c('--map-water'), 'text-halo-width':1 } },
+      { id:'peak-name', type:'symbol', source:'land', 'source-layer':'mountain_peak', minzoom:9.5, filter:['<=', ['coalesce', ['get', 'rank'], 9], 2],
+        layout:{ 'text-field':['format', name, {}, ['case', ['has', 'ele'], ['concat', '\n', ['to-string', ['get', 'ele']], ' m'], ''], { 'font-scale':.86 }], 'text-font':['Noto Sans Italic'], 'text-size':11.5, 'text-max-width':8, 'text-padding':10 },
+        paint:{ 'text-color':c('--map-label'), 'text-halo-color':c('--map-halo'), 'text-halo-width':1.2 } },
       { id:'area-name', type:'symbol', source:'land', 'source-layer':'place', minzoom:8,
         filter:['any', ['match', ['get', 'class'], ['city', 'town'], true, false], ['all', ['match', ['get', 'class'], ['borough', 'suburb'], true, false], ['>=', ['zoom'], 10]], ['all', ['match', ['get', 'class'], ['quarter', 'neighbourhood'], true, false], ['>=', ['zoom'], 13]]],
         layout:{ 'text-field':name, 'text-font':['Noto Sans Regular'], 'text-size':['match', ['get', 'class'], 'city', 14, 'town', 13, 11.5], 'text-max-width':7, 'symbol-sort-key':['coalesce', ['get', 'rank'], 20], 'text-padding':8 },
         paint:{ 'text-color':c('--map-label'), 'text-halo-color':c('--map-halo'), 'text-halo-width':1.2 } },
-      { id:'spot', type:'circle', source:'study', paint:{ 'circle-radius':4.5, 'circle-color':c('--coral'), 'circle-stroke-color':c('--card'), 'circle-stroke-width':2 } }
+      { id:'spot', type:'circle', source:'study', paint:{ 'circle-radius':4.5, 'circle-color':c('--coral'), 'circle-stroke-color':c('--card'), 'circle-stroke-width':2, 'circle-pitch-alignment':'map' } }
     ]
   };
+  if (!MAP.flat) {
+    style.sources.dem = dem();
+    style.terrain = { source:'dem', exaggeration:1.3 };
+    style.layers.splice(3, 0, { id:'relief', type:'hillshade', source:'dem', paint:{ 'hillshade-exaggeration':.6, 'hillshade-illumination-direction':300, 'hillshade-shadow-color':c('--map-shade'), 'hillshade-highlight-color':c('--map-high'), 'hillshade-accent-color':c('--map-accent') } });
+  }
+  return style;
+}
+/* The columns of light. One quad per place that always faces the viewer, drawn by hand because a
+   map style has no such thing. Positions are worked out against the foot of each column, so the
+   small numbers the graphics card works with stay exact. */
+function hexRGB(h){ h = (h || '').replace('#', ''); if (h.length === 3) h = h.replace(/./g, '$&$&'); var n = parseInt(h, 16); return isNaN(n) ? [1, .5, .2] : [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
+function beamLayer(){
+  var VS = 'uniform mat4 u_matrix;uniform vec2 u_right;uniform vec2 u_size;attribute vec2 a_corner;varying vec2 v_uv;void main(){v_uv=a_corner;gl_Position=u_matrix*vec4(u_right*a_corner.x*u_size.x,a_corner.y*u_size.y,1.0);}';
+  var FS = 'precision mediump float;varying vec2 v_uv;uniform vec3 u_core;uniform vec3 u_edge;uniform float u_add;uniform float u_gain;void main(){float y=v_uv.y;float r=abs(v_uv.x)/mix(1.0,0.42,y);float core=smoothstep(0.17,0.0,r);float glow=pow(max(0.0,1.0-r),2.6);float up=pow(1.0-y,1.7)*smoothstep(0.0,0.012,y);float a=clamp((0.95*core+0.4*glow)*up*u_gain,0.0,1.0);vec3 col=mix(u_edge,u_core,core);gl_FragColor=vec4(col*a,a*(1.0-u_add));}';
+  return {
+    id:'beams', type:'custom', renderingMode:'3d',
+    onAdd:function(map, gl){
+      this.map = map; this.dead = false;
+      try {
+        var sh = function(type, src){ var o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o) || 'shader'); return o; };
+        var pr = this.program = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr);
+        if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
+        this.loc = {}; ['u_matrix', 'u_right', 'u_size', 'u_core', 'u_edge', 'u_add', 'u_gain'].forEach(function(n){ this.loc[n] = gl.getUniformLocation(pr, n); }, this);
+        this.aCorner = gl.getAttribLocation(pr, 'a_corner');
+        this.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, 0, 1, 0, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      } catch (e) { this.dead = true; }
+    },
+    onRemove:function(map, gl){ try { if (this.program) gl.deleteProgram(this.program); if (this.buf) gl.deleteBuffer(this.buf); } catch (e) {} },
+    render:function(gl, args){
+      if (this.dead || !MAP.on.length || MAP.grow <= 0) return;
+      try {
+        var map = this.map, m = args.defaultProjectionData && args.defaultProjectionData.mainMatrix; if (!m) return;
+        var cs = getComputedStyle(root), night = +cs.getPropertyValue('--map-night') === 1, w = mapWeights();
+        var b = map.getBearing() * Math.PI / 180, zoom = map.getZoom(), ex = map.getTerrain() ? (map.getTerrain().exaggeration || 1) : 1;
+        gl.useProgram(this.program);
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.buf); gl.enableVertexAttribArray(this.aCorner); gl.vertexAttribPointer(this.aCorner, 2, gl.FLOAT, false, 0, 0);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+        gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(false); gl.disable(gl.CULL_FACE); gl.disable(gl.STENCIL_TEST);
+        gl.uniform2f(this.loc.u_right, Math.cos(b), Math.sin(b));
+        gl.uniform3fv(this.loc.u_core, hexRGB(cs.getPropertyValue('--map-beam-core').trim())); gl.uniform3fv(this.loc.u_edge, hexRGB(cs.getPropertyValue('--map-beam-edge').trim()));
+        gl.uniform1f(this.loc.u_add, night ? 1 : 0); gl.uniform1f(this.loc.u_gain, night ? 1.15 : 1);
+        for (var i = 0; i < MAP.on.length; i++) {
+          var p = MAP.on[i], lat = p.lat * Math.PI / 180, perM = 1 / (40075016.686 * Math.cos(lat)), mpp = 40075016.686 * Math.cos(lat) / (512 * Math.pow(2, zoom));
+          var x = (p.lon + 180) / 360, y = (1 - Math.log(Math.tan(Math.PI / 4 + lat / 2)) / Math.PI) / 2;
+          var ground = 0; try { ground = map.queryTerrainElevation([p.lon, p.lat]) || 0; } catch (e) {}
+          var z = (ground - 4 * ex) * perM;                                                  // the foot starts a little under the ground, so a slope never shows a gap
+          var half = Math.max(80, 28 * mpp) * perM, tall = Math.max(220 + 560 * w[i], (90 + 110 * w[i]) * mpp) * ex * perM * MAP.grow;
+          var t = new Float32Array(16);                                                       // the map's matrix, moved to the foot of this column
+          for (var k = 0; k < 4; k++) { t[k] = m[k]; t[4 + k] = m[4 + k]; t[8 + k] = m[8 + k]; t[12 + k] = m[k] * x + m[4 + k] * y + m[8 + k] * z + m[12 + k]; }
+          gl.uniformMatrix4fv(this.loc.u_matrix, false, t);
+          gl.uniform2f(this.loc.u_size, half, tall);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        }
+      } catch (e) { this.dead = true; }
+    }
+  };
+}
+function addBeams(){
+  var map = MAP.map; if (!map || map.getLayer('beams')) return;
+  try { map.addLayer(beamLayer(), 'water-name'); } catch (e) {}
+}
+/* A camera for one place: tilted, looking towards the middle of Seoul when the place is in or
+   around it, so the river and the mountains stand behind the light. */
+function heroFor(p){
+  var dx = (SEOUL[0] - p.lon) * Math.cos(p.lat * Math.PI / 180), dy = SEOUL[1] - p.lat, km = Math.sqrt(dx * dx + dy * dy) * 111.2;
+  var bearing = km > 1.5 && km < 45 ? Math.atan2(dx, dy) * 180 / Math.PI : -20;
+  return { center:[p.lon, p.lat], zoom:14.7, pitch:76, bearing:bearing, padding:{ top:Math.round(($('#map-card').clientHeight || 480) * .34), bottom:0, left:0, right:0 } };
+}
+function allView(){
+  var map = MAP.map, lons = MAP.on.map(function(p){ return p.lon; }), lats = MAP.on.map(function(p){ return p.lat; });
+  var box = [[Math.min.apply(null, lons), Math.min.apply(null, lats)], [Math.max.apply(null, lons), Math.max.apply(null, lats)]];
+  var cam = null; try { cam = map.cameraForBounds(box, { padding:{ top:90, bottom:90, left:80, right:80 }, maxZoom:13 }); } catch (e) {}
+  var mid = [(box[0][0] + box[1][0]) / 2, (box[0][1] + box[1][1]) / 2];
+  return { center:cam && cam.center ? cam.center : mid, zoom:(cam && cam.zoom != null ? cam.zoom : 11) - .2, pitch:72, bearing:heroFor({ lon:mid[0], lat:mid[1] }).bearing, padding:{ top:Math.round(($('#map-card').clientHeight || 480) * .24), bottom:0, left:0, right:0 } };
 }
 function startMap(){
   if (MAP.state !== 'idle') return;
@@ -1361,39 +1462,59 @@ function startMap(){
   var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'vendor/maplibre/maplibre-gl.css'; document.head.appendChild(css);
   window.loadStudyMap().then(function(lib){
     MAP.lib = lib;
+    try { if (navigator.connection && navigator.connection.saveData) MAP.flat = true; } catch (e) {}   // a visitor who asked their browser to save data gets the flat map: no heights are fetched
+    var first = MAP.on.length === 1 ? heroFor(MAP.on[0]) : null;
     var map = MAP.map = new lib.Map({
-      container:'map', style:mapStyle(), center:[MAP.on[0].lon, MAP.on[0].lat], zoom:11.5, minZoom:6, maxZoom:15, maxPitch:0,
-      attributionControl:{ compact:true }, cooperativeGestures:true, dragRotate:false, pitchWithRotate:false, touchPitch:false,
+      container:'map', style:mapStyle(), center:[MAP.on[0].lon, MAP.on[0].lat], zoom:12, pitch:first ? 40 : 30, bearing:first ? first.bearing - 28 : 0, minZoom:6, maxZoom:16.5, maxPitch:80,
+      attributionControl:{ compact:true }, cooperativeGestures:true, pixelRatio:Math.min(window.devicePixelRatio || 1, 2),
       fadeDuration:reduce ? 0 : 300, localIdeographFontFamily:'"Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif'
     });
-    if (map.touchZoomRotate && map.touchZoomRotate.disableRotation) map.touchZoomRotate.disableRotation();
-    if (map.keyboard && map.keyboard.disableRotation) map.keyboard.disableRotation();
-    map.addControl(new lib.NavigationControl({ showCompass:false }), 'top-right');
-    showAll(false);
-    // The glow comes up as soon as the map can draw, whether or not the streets under it have
+    map.addControl(new lib.NavigationControl({ visualizePitch:true }), 'top-right');
+    if (first) map.jumpTo({ center:first.center, zoom:first.zoom - 1.1, pitch:42, bearing:first.bearing - 28, padding:first.padding }); else map.jumpTo(allView());
+    // The light comes up as soon as the map can draw, whether or not the land under it has
     // arrived: if the map tiles cannot be reached, the glow and the names still show on plain paper.
     var light = function(){
       if (MAP.lit) return;
-      try { map.setPaintProperty('bloom', 'heatmap-opacity', 1); map.setPaintProperty('heat', 'heatmap-opacity', 1); MAP.lit = true; MAP.state = 'ready'; mapMsg(''); } catch (e) { /* not ready yet: the next call gets it */ }
+      try { map.setPaintProperty('bloom', 'heatmap-opacity', 1); map.setPaintProperty('heat', 'heatmap-opacity', 1); addBeams(); MAP.lit = true; MAP.state = 'ready'; mapMsg(''); arrive(); } catch (e) { /* not ready yet: the next call gets it */ }
     };
     map.once('load', light); map.on('styledata', light); setTimeout(light, 3000);
-    map.on('error', function(){ /* a tile that did not arrive is not worth a message */ });
+    map.once('load', function(){                                                   // on a small card the credits start folded behind their (i) button
+      var at = $('#map .maplibregl-ctrl-attrib'); if (at && $('#map-card').clientWidth < 560) { at.classList.remove('maplibregl-compact-show'); at.removeAttribute('open'); }
+    });
+    map.on('styledata', addBeams);
+    map.on('error', function(e){
+      // The heights of the ground come from another server than the map. If that one cannot be reached, the map goes flat and stays.
+      var src = e && (e.sourceId || (e.source && e.source.id));
+      if (!MAP.flat && (src === 'dem' || src === 'hills')) { MAP.flat = true; try { map.setTerrain(null); if (map.getLayer('relief')) map.removeLayer('relief'); } catch (x) {} }
+    });
     syncPins();
+    $('#map').studyMap = map;                                                     // a handle for the tests
     $('#map').dataset.ready = '1';
   }).catch(fail);
 }
-function showAll(animate){
+/* One arrival: the camera comes down to the place while its light rises. After that the map stays still. */
+function arrive(){
+  if (MAP.arrived) return; MAP.arrived = true;
+  var map = MAP.map, t0 = null, grow = function(now){
+    if (t0 == null) t0 = now;
+    var k = Math.min(1, (now - t0) / 1700); MAP.grow = 1 - Math.pow(1 - k, 3); map.triggerRepaint();
+    if (k < 1) requestAnimationFrame(grow);
+  };
+  if (reduce) { MAP.grow = 1; showAll(false); return; }
+  setTimeout(function(){ requestAnimationFrame(grow); }, 500);
+  showAll(true, 3200);
+}
+function showAll(animate, ms){
   var map = MAP.map; if (!map || !MAP.on.length) return;
   MAP.focus = null; $('#map-all').hidden = true; markOn();
-  if (MAP.on.length === 1) { map[animate && !reduce ? 'easeTo' : 'jumpTo']({ center:[MAP.on[0].lon, MAP.on[0].lat], zoom:12 }); return; }
-  var lons = MAP.on.map(function(p){ return p.lon; }), lats = MAP.on.map(function(p){ return p.lat; });
-  map.fitBounds([[Math.min.apply(null, lons), Math.min.apply(null, lats)], [Math.max.apply(null, lons), Math.max.apply(null, lats)]],
-    { padding:{ top:70, bottom:84, left:70, right:70 }, maxZoom:12.6, animate:!!animate && !reduce, duration:900 });
+  var cam = MAP.on.length === 1 ? heroFor(MAP.on[0]) : allView();
+  if (animate && !reduce) { cam.duration = ms || 1400; cam.essential = false; map.easeTo(cam); } else map.jumpTo(cam);
 }
 function showPlace(p){
   var map = MAP.map; if (!map || p.lat == null) return;
   MAP.focus = p.name; $('#map-all').hidden = MAP.on.length < 2; markOn();
-  map[reduce ? 'jumpTo' : 'flyTo']({ center:[p.lon, p.lat], zoom:13.6, duration:1100 });
+  var cam = heroFor(p);
+  if (reduce) map.jumpTo(cam); else { cam.duration = 1800; map.flyTo(cam); }
 }
 function markOn(){
   $$('#places .pl').forEach(function(b){ var p = MAP.list[+b.dataset.place]; b.classList.toggle('on', !!p && MAP.focus === p.name); });
@@ -1423,7 +1544,9 @@ function syncMap(){
   var src = map.getSource && map.getSource('study');
   if (src && src.setData) src.setData({ type:'FeatureCollection', features:mapFeatures() });
   syncPins();
-  if (!MAP.focus) showAll(false);
+  try { if (map.getLayer('houses')) { var cs = getComputedStyle(root); map.setPaintProperty('houses', 'fill-extrusion-color', litColor(function(n){ return cs.getPropertyValue(n).trim(); })); } } catch (e) {}
+  if (!MAP.focus && MAP.arrived) showAll(false);
+  map.triggerRepaint();
 }
 function restyleMap(){ if (MAP.map) { try { MAP.map.setStyle(mapStyle()); } catch (e) {} } }
 $('#places').addEventListener('click', function(e){
