@@ -1466,7 +1466,7 @@ function startMap(){
     var first = MAP.on.length === 1 ? heroFor(MAP.on[0]) : null;
     var map = MAP.map = new lib.Map({
       container:'map', style:mapStyle(), center:[MAP.on[0].lon, MAP.on[0].lat], zoom:12, pitch:first ? 40 : 30, bearing:first ? first.bearing - 28 : 0, minZoom:6, maxZoom:16.5, maxPitch:80,
-      attributionControl:{ compact:true }, cooperativeGestures:true, pixelRatio:Math.min(window.devicePixelRatio || 1, 2),
+      attributionControl:{ compact:true }, pixelRatio:Math.min(window.devicePixelRatio || 1, 2),
       fadeDuration:reduce ? 0 : 300, localIdeographFontFamily:'"Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif'
     });
     map.addControl(new lib.NavigationControl({ visualizePitch:true }), 'top-right');
