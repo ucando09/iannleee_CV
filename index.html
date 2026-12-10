@@ -258,8 +258,21 @@ a.place:hover{color:var(--coral-text);text-decoration-color:currentColor}
 .lapse-place{position:absolute;left:10px;top:10px;z-index:1;display:inline-flex;align-items:center;gap:4px;max-width:calc(100% - 20px);padding:3px 10px 3px 8px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font-size:12.5px;font-weight:600;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .lapse-place .pin-ic{margin-right:0;vertical-align:0;opacity:.8}
 .lapse-frame.has-video .lapse-place{border-color:transparent;background:rgba(0,0,0,.55);color:#fff}
-.lapse-bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:1}
-.lapse-bar b{display:block;height:100%;width:0;background:var(--coral)}
+.lapse-frame.scrubbing .lapse-play{display:none}
+.lapse-ctl{display:flex;align-items:flex-start;gap:12px;width:min(100%,360px);margin-top:4px}
+.lapse-seek{position:relative;flex:1;min-width:0;height:36px;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.lapse-seek:focus-visible{outline-offset:1px}
+.lapse-track{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:3px;background:var(--line);overflow:hidden;transition:height .12s,top .12s}
+.lapse-track b{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--coral)}
+.lapse-track i{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--paper)}
+.lapse-thumb{position:absolute;left:0;top:11px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 3px var(--paper);transform:scale(.72);transition:transform .12s}
+.lapse-seek:hover .lapse-track,.lapse-seek.drag .lapse-track,.lapse-seek:focus-visible .lapse-track{top:8px;height:6px}
+.lapse-seek:hover .lapse-thumb,.lapse-seek.drag .lapse-thumb,.lapse-seek:focus-visible .lapse-thumb{transform:scale(1)}
+.lapse-marks span{position:absolute;top:19px;color:var(--ink-3);font-size:11px;line-height:15px;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+.lapse-marks span.end{transform:translateX(-100%)}
+.lapse-time{flex:none;min-width:9ch;text-align:right;color:var(--ink-2);font-size:12.5px;line-height:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lapse-time.peek{color:var(--coral-text)}
+@media (prefers-reduced-motion:reduce){.lapse-track,.lapse-thumb{transition:none}}
 .lapse figcaption,.lapse-note{color:var(--ink-2);font-size:14.5px;max-width:52ch}
 .lapse figcaption{margin-top:9px}
 .lapse-note{margin:0 0 20px}
@@ -841,14 +854,14 @@ function lapseHTML(day){
   if (clips.length) {
     var sec = Math.max(1, Math.round(clips.reduce(function(a, c){ return a + c.sec; }, 0)));
     var at = lapsePlaces(clips);
-    return '<figure class="lapse" data-lapse="' + day.date + '"><div class="lapse-frame">' + (at ? '<span class="lapse-place">' + PIN_IC + '<span>' + esc(at) + '</span></span>' : '') + '<button type="button" class="lapse-play" aria-label="Play the time-lapse of this day, ' + sec + ' seconds">' + PLAY_IC + '</button><span class="lapse-bar" aria-hidden="true"><b></b></span></div><figcaption>Time-lapse of the day' + (day.sessions.some(function(s){ return s.live; }) ? ' so far' : '') + ', ' + sec + ' s. One still every 30 seconds while the clock ran.' + (gone ? ' Part of it was taken down.' : '') + '<span class="lapse-msg" role="status"></span></figcaption></figure>';
+    return '<figure class="lapse" data-lapse="' + day.date + '"><div class="lapse-frame">' + (at ? '<span class="lapse-place">' + PIN_IC + '<span>' + esc(at) + '</span></span>' : '') + '<button type="button" class="lapse-play" aria-label="Play the time-lapse of this day, ' + sec + ' seconds">' + PLAY_IC + '</button></div>' + lapseCtl(clips) + '<figcaption>Time-lapse of the day' + (day.sessions.some(function(s){ return s.live; }) ? ' so far' : '') + ', ' + sec + ' s. One still every 30 seconds while the clock ran.' + (gone ? ' Part of it was taken down.' : '') + '<span class="lapse-msg" role="status"></span></figcaption></figure>';
   }
   if (gone) return '<p class="lapse-note">The time-lapse of this day was taken down.</p>';
   if (!filmed) return '';
   var coming = day.sessions.some(function(s){ return s.live && s.stills > 0; });
   return '<p class="lapse-note">' + (coming ? 'The time-lapse of this day comes in parts, about one an hour while the session runs. The first one is not up yet.' : 'No time-lapse this day.') + '</p>';
 }
-var LAPSE = { cache:{}, run:0 };
+var LAPSE = { cache:{} };
 function lapseFetch(c){
   if (!LAPSE.cache[c.file]) {
     LAPSE.cache[c.file] = fetch('focus/' + c.file).then(function(r){ if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(function(buf){
@@ -863,45 +876,107 @@ function lapseFetch(c){
   }
   return LAPSE.cache[c.file];
 }
-function lapseToggle(fig){
-  var frame = $('.lapse-frame', fig), v = $('video', frame), msg = $('.lapse-msg', fig), bar = $('.lapse-bar b', fig);
-  var clips = lapseClips(DAYS.get(fig.dataset.lapse)), total = clips.reduce(function(a, c){ return a + c.sec; }, 0) || 1;
-  if (v && !v.ended && frame.classList.contains('playing')) { v.pause(); frame.classList.remove('playing'); return; }
-  if (v && v.paused && !v.ended && v.currentSrc && fig.lapseRun === LAPSE.run) { frame.classList.add('playing'); v.play(); return; }
-  if (!clips.length) return;
-  var run = ++LAPSE.run, i = 0, before = 0;
-  fig.lapseRun = run;
-  if (!v) {
-    v = document.createElement('video');
-    v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Time-lapse of ' + fmtLong(fig.dataset.lapse));
-    v.addEventListener('error', function(){ frame.classList.remove('loading', 'playing'); msg.textContent = 'This browser cannot play the clip.'; });
-    v.addEventListener('timeupdate', function(){ bar.style.width = Math.min(100, (v.lapseBefore + v.currentTime) / v.lapseTotal * 100) + '%'; });
-    v.addEventListener('ended', function(){ if (v.lapseNext) v.lapseNext(); });
-    frame.insertBefore(v, frame.firstChild);
-    frame.classList.add('has-video');
-  }
-  var pill = $('.lapse-place span', frame), all = lapsePlaces(clips);
-  v.lapseTotal = total; msg.textContent = '';
-  var fail = function(e){
-    if (run !== LAPSE.run) return;
-    frame.classList.remove('loading', 'playing');
+/* One player per day. The day's clips are one film; lp.pos is the place in that film in seconds.
+   The bar under the frame jumps to any point of it, across the parts, and loads only the part it lands on. */
+function fmtClock(s){ s = Math.max(0, Math.floor(s + 0.03)); return Math.floor(s / 60) + ':' + pad(s % 60); }
+function lapseCtl(clips){
+  var total = clips.reduce(function(a, c){ return a + c.sec; }, 0) || 1, t = 0, marks = '', labels = '', last = -100;
+  clips.forEach(function(c, i){
+    var pct = t / total * 100;
+    if (i) marks += '<i style="left:' + pct.toFixed(2) + '%"></i>';
+    if (/^\d\d:\d\d$/.test(c.at || '') && pct - last >= 14) { labels += '<span' + (pct > 88 ? ' class="end"' : '') + ' style="left:' + pct.toFixed(2) + '%">' + c.at + '</span>'; last = pct; }
+    t += c.sec;
+  });
+  return '<div class="lapse-ctl"><div class="lapse-seek" role="slider" tabindex="0" aria-label="Position in the time-lapse" aria-valuemin="0" aria-valuemax="' + Math.round(total) + '" aria-valuenow="0" aria-valuetext="0:00 of ' + fmtClock(total) + '"><span class="lapse-track"><b></b>' + marks + '</span><span class="lapse-thumb"></span><span class="lapse-marks" aria-hidden="true">' + labels + '</span></div><span class="lapse-time" aria-hidden="true">0:00 / ' + fmtClock(total) + '</span></div>';
+}
+function lapseState(fig){
+  if (fig.lp) return fig.lp;
+  var clips = lapseClips(DAYS.get(fig.dataset.lapse)), starts = [], t = 0;
+  clips.forEach(function(c){ starts.push(t); t += c.sec; });
+  return (fig.lp = { clips:clips, starts:starts, total:t || 1, i:-1, pos:0, token:0, want:false, pending:false, drag:false });
+}
+function lapseIndex(lp, t){ var i = lp.clips.length - 1; while (i > 0 && lp.starts[i] > t) i--; return i; }
+function lapsePaint(fig, t, peek){
+  var lp = fig.lp, seek = $('.lapse-seek', fig), time = $('.lapse-time', fig), pct = Math.max(0, Math.min(100, t / lp.total * 100)), c = lp.clips[lapseIndex(lp, t)];
+  time.textContent = fmtClock(t) + ' / ' + fmtClock(lp.total); time.classList.toggle('peek', !!peek);
+  if (peek) return;
+  $('.lapse-track b', fig).style.width = pct + '%'; $('.lapse-thumb', fig).style.left = pct + '%';
+  seek.setAttribute('aria-valuenow', String(Math.round(t)));
+  seek.setAttribute('aria-valuetext', fmtClock(t) + ' of ' + fmtClock(lp.total) + (c && c.at ? ', filmed from ' + c.at : ''));
+}
+function lapseVideo(fig){
+  var lp = fig.lp, frame = $('.lapse-frame', fig), v = $('video', frame);
+  if (v) return v;
+  v = document.createElement('video');
+  v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.setAttribute('aria-label', 'Time-lapse of ' + fmtLong(fig.dataset.lapse));
+  v.addEventListener('error', function(){ lp.want = false; lp.pending = false; frame.classList.remove('loading', 'playing'); $('.lapse-msg', fig).textContent = 'This browser cannot play the clip.'; });
+  v.addEventListener('timeupdate', function(){
+    if (lp.drag || lp.pending || lp.i < 0 || v.seeking) return;
+    var c = lp.clips[lp.i], d = v.duration > 0 && isFinite(v.duration) ? v.duration : c.sec;
+    lp.pos = Math.min(lp.total, lp.starts[lp.i] + v.currentTime / d * c.sec); lapsePaint(fig, lp.pos);
+  });
+  v.addEventListener('ended', function(){
+    if (lp.drag || lp.pending) return;
+    if (lp.want && lp.i + 1 < lp.clips.length) { lapseGo(fig, lp.starts[lp.i + 1], true); return; }
+    if (lp.i + 1 < lp.clips.length) return;
+    lp.want = false; lp.pos = lp.total; frame.classList.remove('playing'); lapsePaint(fig, lp.total);
+    var pill = $('.lapse-place span', frame); if (pill) pill.textContent = lapsePlaces(lp.clips);
+  });
+  frame.insertBefore(v, frame.firstChild); frame.classList.add('has-video');
+  return v;
+}
+/* Go to second t of the day's film. play: true = play from there, false = show that frame, left out = as it was. */
+function lapseGo(fig, t, play){
+  var lp = lapseState(fig); if (!lp.clips.length) return;
+  var frame = $('.lapse-frame', fig), msg = $('.lapse-msg', fig), v = lapseVideo(fig), pill = $('.lapse-place span', frame);
+  t = Math.max(0, Math.min(lp.total, t));
+  var i = lapseIndex(lp, t), c = lp.clips[i], local = Math.max(0, Math.min(c.sec, t - lp.starts[i]));
+  if (play != null) lp.want = !!play;
+  lp.pos = t; lapsePaint(fig, t); msg.textContent = '';
+  var place = function(){
+    var d = v.duration > 0 && isFinite(v.duration) ? v.duration : c.sec;
+    try { v.currentTime = Math.max(0, Math.min(local / (c.sec || 1) * d, d - 0.02)); } catch (e) {}
+    if (lp.want) { frame.classList.add('playing'); var p = v.play(); if (p && p.catch) p.catch(function(){ if (lp.want && !lp.pending) { lp.want = false; frame.classList.remove('playing'); } }); }
+    else { v.pause(); frame.classList.remove('playing'); }
+  };
+  if (lp.i === i && !lp.pending) { place(); return; }
+  var token = ++lp.token; lp.pending = true;
+  frame.classList.add('loading');
+  lapseFetch(c).then(function(url){
+    if (token !== lp.token || !document.contains(fig)) return;
+    var ready = function(){ v.removeEventListener('loadedmetadata', ready); if (token !== lp.token) return; lp.pending = false; frame.classList.remove('loading'); place(); };
+    lp.i = i; v.addEventListener('loadedmetadata', ready); v.src = url;
+    if (pill) pill.textContent = lapsePlaces([c]) || lapsePlaces(lp.clips);       // the place of the part that is showing
+  }).catch(function(e){
+    if (token !== lp.token) return;
+    lp.pending = false; lp.want = false; frame.classList.remove('loading', 'playing');
     msg.textContent = e && e.message === 'mismatch' ? 'This clip does not match the timer\u2019s record, so it is not shown.' : 'The clip did not load. Press play to try again.';
-  };
-  var next = function(){
-    if (run !== LAPSE.run || !document.contains(fig)) return;
-    if (i >= clips.length) { frame.classList.remove('playing'); bar.style.width = '100%'; if (pill) pill.textContent = all; return; }
-    var c = clips[i];
-    frame.classList.add('loading');
-    lapseFetch(c).then(function(url){
-      if (run !== LAPSE.run || !document.contains(fig)) return;
-      v.lapseBefore = before; v.lapseNext = function(){ before += c.sec; i++; next(); };
-      v.src = url;
-      if (pill) pill.textContent = lapsePlaces([c]) || all;                 // the place of the clip that is playing
-      frame.classList.remove('loading'); frame.classList.add('playing');
-      var p = v.play(); if (p && p.catch) p.catch(function(){ frame.classList.remove('playing'); });
-    }).catch(fail);
-  };
-  bar.style.width = '0'; next();
+  });
+}
+function lapseToggle(fig){
+  var lp = lapseState(fig), frame = $('.lapse-frame', fig), v = $('video', frame);
+  if (!lp.clips.length) return;
+  if (lp.want) { lp.want = false; if (v) v.pause(); frame.classList.remove('playing'); return; }
+  lapseGo(fig, lp.pos >= lp.total - 0.05 ? 0 : lp.pos, true);
+}
+/* Dragging along the bar: the part that is loaded follows the pointer frame by frame; another part is
+   fetched once the pointer rests on it, so sweeping across the day does not download the day. */
+function lapseSeekAt(fig, e){ var r = $('.lapse-seek', fig).getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / (r.width || 1))) * fig.lp.total; }
+function lapseScrub(fig, t){
+  var lp = fig.lp;
+  clearTimeout(lp.dwell);
+  if (lapseIndex(lp, t) === lp.i && !lp.pending) { lapseGo(fig, t, false); return; }
+  lp.pos = t; lapsePaint(fig, t);
+  lp.dwell = setTimeout(function(){ if (lp.drag && document.contains(fig)) lapseGo(fig, t, false); }, 140);
+}
+function lapseDrop(fig, e, cancelled){
+  var lp = fig.lp, seek = $('.lapse-seek', fig);
+  if (!lp || !lp.drag) return;
+  lp.drag = false; clearTimeout(lp.dwell); cancelAnimationFrame(lp.raf);
+  seek.classList.remove('drag'); $('.lapse-frame', fig).classList.remove('scrubbing');
+  if (!cancelled) lapseGo(fig, lapseSeekAt(fig, e), lp.resume);
+  else if (lp.i >= 0) lapseGo(fig, lp.from, lp.was);
+  else { lp.token++; lp.pending = false; $('.lapse-frame', fig).classList.remove('loading'); lp.pos = lp.from; lapsePaint(fig, lp.from); }
 }
 function renderDay(){
   var mon = addDays(curDay, -dow(curDay)), h = '<div class="ribbon">', i, day = DAYS.get(curDay);
@@ -1004,10 +1079,51 @@ function showPop(el){
 function hidePop(){ pop.classList.remove('on'); }
 stage.addEventListener('mouseover', function(e){ var t = e.target.closest('[data-date]'); if (t && stage.contains(t)) showPop(t); else hidePop(); });
 stage.addEventListener('mouseleave', hidePop);
-// pointing at the frame starts loading the first clip, so pressing play starts at once
+// pointing at the frame starts loading the part that play would start with, so pressing play starts at once
 stage.addEventListener('pointerover', function(e){
-  var t = e.target.closest('.lapse'), c = t && lapseClips(DAYS.get(t.dataset.lapse))[0];
+  var t = e.target.closest('.lapse-frame'), fig = t && t.closest('.lapse'), lp = fig && lapseState(fig);
+  var c = lp && lp.clips[lapseIndex(lp, lp.pos >= lp.total - 0.05 ? 0 : lp.pos)];
   if (c) lapseFetch(c).catch(function(){});
+});
+stage.addEventListener('pointerdown', function(e){
+  var seek = e.target.closest('.lapse-seek'); if (!seek || (e.pointerType === 'mouse' && e.button !== 0)) return;
+  var fig = seek.closest('.lapse'), lp = lapseState(fig), v = $('video', fig);
+  if (!lp.clips.length) return;
+  try { seek.setPointerCapture(e.pointerId); } catch (x) {}
+  lp.drag = true; lp.from = lp.pos; lp.was = lp.want; lp.resume = lp.want || lp.i < 0 || lp.pos >= lp.total - 0.05; lp.want = false;
+  seek.classList.add('drag'); $('.lapse-frame', fig).classList.add('scrubbing'); $('.lapse-time', fig).classList.remove('peek');
+  if (v) v.pause();
+  lapseScrub(fig, lapseSeekAt(fig, e));
+});
+stage.addEventListener('pointermove', function(e){
+  var seek = e.target.closest && e.target.closest('.lapse-seek'); if (!seek) return;
+  var fig = seek.closest('.lapse'), lp = lapseState(fig), t = lapseSeekAt(fig, e);
+  if (!lp.drag) { if (e.pointerType === 'mouse') lapsePaint(fig, t, true); return; }
+  cancelAnimationFrame(lp.raf); lp.raf = requestAnimationFrame(function(){ if (lp.drag) lapseScrub(fig, t); });
+});
+stage.addEventListener('pointerup', function(e){ var seek = e.target.closest && e.target.closest('.lapse-seek'); if (seek) lapseDrop(seek.closest('.lapse'), e, false); });
+stage.addEventListener('pointercancel', function(e){ var seek = e.target.closest && e.target.closest('.lapse-seek'); if (seek) lapseDrop(seek.closest('.lapse'), e, true); });
+stage.addEventListener('pointerout', function(e){
+  var seek = e.target.closest && e.target.closest('.lapse-seek'); if (!seek || seek.contains(e.relatedTarget)) return;
+  var fig = seek.closest('.lapse'); if (fig.lp && !fig.lp.drag) lapsePaint(fig, fig.lp.pos);
+});
+stage.addEventListener('keydown', function(e){
+  var seek = e.target.closest && e.target.closest('.lapse-seek'); if (!seek || e.altKey || e.ctrlKey || e.metaKey) return;
+  var fig = seek.closest('.lapse'), lp = lapseState(fig); if (!lp.clips.length) return;
+  var i = lapseIndex(lp, lp.pos), c = lp.clips[i], one = c.frames > 0 ? c.sec / c.frames : 1 / 12, t;
+  switch (e.key) {
+    case 'ArrowRight': case 'ArrowUp': t = lp.pos + (e.shiftKey ? 5 : 1); break;
+    case 'ArrowLeft': case 'ArrowDown': t = lp.pos - (e.shiftKey ? 5 : 1); break;
+    case '.': t = lp.pos + one; break;                                   // one still on
+    case ',': t = lp.pos - one; break;                                   // one still back
+    case 'PageUp': t = i + 1 < lp.clips.length ? lp.starts[i + 1] : lp.total; break;                 // the next part
+    case 'PageDown': t = lp.pos - lp.starts[i] > 1 || !i ? lp.starts[i] : lp.starts[i - 1]; break;   // the start of this part, then the one before
+    case 'Home': t = 0; break;
+    case 'End': t = lp.total; break;
+    case ' ': case 'Enter': e.preventDefault(); lapseToggle(fig); return;
+    default: return;
+  }
+  e.preventDefault(); lapseGo(fig, t);
 });
 stage.addEventListener('focusin', function(e){ var t = e.target.closest('.day[data-date]'); if (t) showPop(t); else hidePop(); });
 stage.addEventListener('focusout', hidePop);
