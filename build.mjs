@@ -1,5 +1,5 @@
 // Vercel runs this on every upload. It puts the finished site in public/:
-// the page, the study record, and the posts with a freshly made list of them.
+// the page, the study record, the map library, and the posts with a freshly made list of them.
 // Adding a post is just adding a file to posts/.
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
@@ -35,6 +35,7 @@ rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 cpSync(new URL('./index.html', root), new URL('./index.html', out));
 cpSync(new URL('./focus/', root), new URL('./focus/', out), { recursive: true });
+cpSync(new URL('./vendor/', root), new URL('./vendor/', out), { recursive: true });   // the map library, served from this site
 cpSync(postsDir, new URL('./posts/', out), { recursive: true, filter: (src) => !/[\\/]_[^\\/]*$/.test(src) && !/[\\/]\.gitkeep$/.test(src) });
 writeFileSync(new URL('./posts/index.json', out), JSON.stringify(posts, null, 1) + '\n');
 console.log('public/ is ready: ' + posts.length + ' post' + (posts.length === 1 ? '' : 's'));
