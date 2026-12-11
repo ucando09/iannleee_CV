@@ -1,17 +1,12 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-10T21:43:42+09:00",
+ "updated": "2026-12-11T22:51:52+09:00",
  "live": {
   "title": "Finals Study",
-  "endsAt": 1796849988459,
+  "endsAt": 1796850024712,
   "goalsDone": 0,
-  "goalsTotal": 3,
-  "where": {
-   "name": "강서구청열린도서관",
-   "lat": 37.5615,
-   "lon": 126.8231
-  }
+  "goalsTotal": 3
  },
  "days": [
   {
@@ -77,7 +72,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "8T0kIiIKnrmqOSJcScrAEGw1ahErdL5ARqOIqtWwOW8A6UX2IojVHa+IW5uR3u7iR7VmlZzxOpEf9fgHsZgtPQ=="
+   "sig": "z76XsE3fHIZlPfj5oTnHQqtU0H5k0dU30YRnFLocWz9wBwfPmzhP93++UJj91DOzNea8QqAxqPvzykbJZNI96g=="
   },
   {
    "date": "2026-12-08",
@@ -203,7 +198,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "4UBUBwk0PNjkuu3Zk/4HoVW7kJZmsN3gEEbil45MJIKrmv3GIOWYnW02a2CyCuiekmnDEUB2g+mEYlgcO6jhZQ=="
+   "sig": "FDei3xdFsq5lgzLKdjCpKzLAxCjp6I1uBWP8ACg/t2e3z8263pdeKtIMoz0gmDcINqJoIikpYUy8gFhZB8NJxA=="
   },
   {
    "date": "2026-12-09",
@@ -303,7 +298,7 @@
      ]
     }
    ],
-   "sig": "aQhk7b4LR/qJVXVHzdyUp0RhAsmbJw7f7oJj41IbWFFF2I/SVaSKC6mHDJdMbRT6rRHhh88mrQ0t6mBNAciIsQ=="
+   "sig": "0w/Uvjz4oBnwwBiddGVBk2hz5X5WJ0sBnI+3Dg7HNkHTOUMTv7hwit2DjVHDRbfUX+jCd72B7n5c959BzhIbHw=="
   },
   {
    "date": "2026-12-10",
@@ -312,7 +307,7 @@
      "title": "Finals Study",
      "start": "02:50",
      "planned": 120,
-     "focus": 487,
+     "focus": 496,
      "over": 0,
      "goals": [
       {
@@ -359,15 +354,15 @@
       }
      ],
      "live": true,
-     "clockOut": "05:59",
-     "stills": 917,
+     "clockOut": "06:00",
+     "stills": 935,
      "where": [
       {
        "at": "13:52",
        "name": "강서구청열린도서관",
        "lat": 37.5615,
        "lon": 126.8231,
-       "min": 444
+       "min": 454
       }
      ]
     }
@@ -416,10 +411,45 @@
      "where": [
       "강서구청열린도서관"
      ]
+    },
+    {
+     "file": "clips/2026-12-10-2144.mp4",
+     "at": "21:44",
+     "sec": 4.5,
+     "frames": 18,
+     "bytes": 96139,
+     "sha": "c489dbac0b147eba481fb29ed74022859ef36e54da07555e7abe4be8cf7d6dc3",
+     "where": [
+      "강서구청열린도서관"
+     ]
     }
    ],
-   "sig": "WAgq3jMFyCrcyfkCxpp9Q26BrD4I4hZQYDBu077uOUgc+1TzXKRy98AvsHasG/nKSbB7kSj3MmrZPsfWLaPLEA=="
+   "sig": "PBNzqjYePmVWY7VoNLWVVL79bTh0K7MZSdHiHz75ik00DSn7KnU+DC7wWzwzQvDyxU9h+HFhwZnvYlIyVUzAUg=="
+  },
+  {
+   "date": "2026-12-11",
+   "sessions": [],
+   "carry": {
+    "title": "Finals Study",
+    "from": "2026-12-10",
+    "start": "02:50",
+    "goals": [
+     "Ch.6 BJT Amplifiers cornell",
+     "Ch.6 MOSFET amp PSets",
+     "6.3 cornell"
+    ],
+    "where": [
+     {
+      "at": "00:00",
+      "name": "강서구청열린도서관",
+      "lat": 37.5615,
+      "lon": 126.8231,
+      "min": 0
+     }
+    ]
+   },
+   "sig": "FGg/hldgT9XTcSr4r4Bvics3VY7VgGHW1TezBqpQ3sBdy0L3yqmXRDYogH30X4D1O+JdwUxzOYySXgCWYPGXwA=="
   }
  ],
- "seal": "h/LtrlBHi9b0tm7WuRGCymwWvamuuA1PsGl/CSM9rrbWz1RY+F+ZR870oh4RvWwi+Xy3+JdKQJgVL/UkKfoYUg=="
+ "seal": "7qXmI8TV8BntRcCBuDTOI5SmFFF4R6pQAPE39mcrWFATbGqR68jH9AgBbm2Lcfoa/PtAnxFf0kurXWIAMX5GTw=="
 }
