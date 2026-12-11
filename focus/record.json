@@ -1,7 +1,7 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-11T23:52:46+09:00",
+ "updated": "2026-12-12T00:00:19+09:00",
  "live": {
   "title": "Finals Study",
   "endsAt": 1796850170634,
@@ -72,7 +72,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "/pCEiFJY+tvssaz3ILDKuwG56VaPubkUVWkJC/2xQ+H3mexyOxm08GiUAtwsMjLwOJbIQa0vkcnMKFvs7gU1NQ=="
+   "sig": "i+ddRTVwhBgePWv5g0yXEGsKLX4Y31oztJMO3Q8ZGgK/vFFqZABylmyL91PX4t2PqT5eWnydzxDWDxQHh1JFRA=="
   },
   {
    "date": "2026-12-08",
@@ -198,7 +198,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "WSMGc6tMxhQguMJEg6yan4Q6bIR5uBsn3nMoxx+lzmISfZiw6eKjfex2Wp93knNl0TfzaO4ptezkpNyM+a8wcw=="
+   "sig": "HPuVmWqOUU6eaJO6lEdnIMeh5o0P+OAf2qwDEt4G/Bjsv/3Rc5zkAtsOw67nqhA7B8NYodCzma3q13vhiuSM3g=="
   },
   {
    "date": "2026-12-09",
@@ -298,7 +298,7 @@
      ]
     }
    ],
-   "sig": "lvtGn/QP8dSiiwcSaIYBoI8nmvQ1u/UnxMYj91xo1D8IXVn5uv3iWH7K+MszRF8dAkJj+O5QxRUzL4kLb7VI/w=="
+   "sig": "7GE28ia4G35q4ucCiif4QsUGd+m/zl3vyTu4601b8t6dx97GREA1RuRAT9pSfpcPl6MCL7RJkCWcSHw5ixKf2Q=="
   },
   {
    "date": "2026-12-10",
@@ -307,7 +307,7 @@
      "title": "Finals Study",
      "start": "02:50",
      "planned": 120,
-     "focus": 554,
+     "focus": 561,
      "over": 0,
      "goals": [
       {
@@ -359,7 +359,7 @@
      ],
      "live": true,
      "clockOut": "06:02",
-     "stills": 1051,
+     "stills": 1066,
      "where": [
       {
        "at": "13:52",
@@ -428,7 +428,7 @@
      ]
     }
    ],
-   "sig": "On+r2dwxmxjtSaj6M8sGa3DdqwFq2TzUeeY+z6AWI//QKZgESUjD/REUE4w+WBcKqQ62fE8EEFYbDcoFl76MCg=="
+   "sig": "9d8TFEglJT6Vo9lbR3xV3EgakGIjPyqm5IDrbVelt4z0w/7AS9lpDlK+N9f3VzOnkC3Pytsp7UeLS012YDwJwg=="
   },
   {
    "date": "2026-12-11",
@@ -461,10 +461,34 @@
      "frames": 116,
      "bytes": 320729,
      "sha": "fb03a237c5eadd2b0f9f01b7182dbac1bec2dd91eabc13f469733c721adfb420"
+    },
+    {
+     "file": "clips/2026-12-11-2352.mp4",
+     "at": "23:52",
+     "sec": 3.8,
+     "frames": 15,
+     "bytes": 24990,
+     "sha": "640fefe95f0c3482109275f2aff69671b1d4a8ee95e52b3b7124ad86f88b5039"
     }
    ],
-   "sig": "5lGLEajEDLKz5QCeW8s+6aSJIXjqyGx6N5iPXAZ9SILgMiTttI2or7pPGAhloQAhx8RsmhUaEcvyrr33vyIjQA=="
+   "sig": "OeM9ekg53x3Xq2AXkEn7GGXo21uTehS0a6dVEb3878CYRadhZEu0wpMzJ2xEo3DKxECd2otxfrp4oXCRE7DhEg=="
+  },
+  {
+   "date": "2026-12-12",
+   "sessions": [],
+   "carry": {
+    "title": "Finals Study",
+    "from": "2026-12-10",
+    "start": "02:50",
+    "goals": [
+     "Ch.6 BJT Amplifiers cornell",
+     "Ch.6 MOSFET amp PSets",
+     "6.3 cornell",
+     "Numerical Analysis overview"
+    ]
+   },
+   "sig": "JiPo8Xx/Iq2smaS1m5ZkPg68UwpOLXetL+bkDKThMynhokbMAfSBOeiNV8j8hSEBYX0VTXYlhJCp9H1Q35lzWg=="
   }
  ],
- "seal": "ub4C/Y+hn7wIm/4aKjaUVwIZ5lw+iI8tmpoZD3TbRecISAGPnnCTv+R0I0bPHx/VrzRYTbMaXPFBfz1CseCyyg=="
+ "seal": "uuSYeQ0jc+PDq1c/SW+Lo/4SX7WK/6oI9tDSZbObyrTmUMk8LiE7TFf6h6/wnNBXZEjfTB3FbH8sm7o0564sOQ=="
 }
