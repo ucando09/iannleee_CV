@@ -1,10 +1,10 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-12T16:52:32+09:00",
+ "updated": "2026-12-12T19:12:22+09:00",
  "live": {
   "title": "Finals Study",
-  "endsAt": 1796852328844,
+  "endsAt": 1796857041612,
   "goalsDone": 0,
   "goalsTotal": 4
  },
@@ -72,7 +72,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "JMdWX/d+nBnEjtGCK6lJzDUw4v1GNX+i+zfhFIZegwt8HmiefuliC2+w0i1YwnNHXc4spT81/oiFTaCNfMMIIw=="
+   "sig": "dS5yOaLNUMX6GikNEEJn6P721ZLuhp2KxzW992bSEtaWsh5OLLTdt4Cj4rFRpS39jkRZOJ2O1V+2eAVuk8gAOw=="
   },
   {
    "date": "2026-12-08",
@@ -198,7 +198,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "/b4rklwVm8frR1FiQEL6Omr3ehQWbr7nYJhmuBM9wRwB41nu1dDeLB1eTnpzBwChblWjHFR0s6t3X0OBEzDpeQ=="
+   "sig": "FYD1ru9dvrdgm4/yaJhLM41cTa7PJMs4snGMhBz3RvJFPy07hVranwDT2zl3xrC6V8niri4mtzedd86s0za/Ow=="
   },
   {
    "date": "2026-12-09",
@@ -298,7 +298,7 @@
      ]
     }
    ],
-   "sig": "BFp61N2woEkEEmlw9fDy0RkkuHXpb/6v5DmzEofU7MPT89BN8mfrOjaOgMkB20i5FnAmUIt4c8JolfkHg7euuQ=="
+   "sig": "8EWxuOVt52kn6TXmGBU6/zwA81DkUdyJrchTfCXpJKU/7LUG18pXkZRVoQu/csnZGa6qiG9rBLK9dqWZdLkWsA=="
   },
   {
    "date": "2026-12-10",
@@ -307,7 +307,7 @@
      "title": "Finals Study",
      "start": "02:50",
      "planned": 120,
-     "focus": 1329,
+     "focus": 1390,
      "over": 0,
      "goals": [
       {
@@ -358,8 +358,8 @@
       }
      ],
      "live": true,
-     "clockOut": "06:38",
-     "stills": 1897,
+     "clockOut": "07:57",
+     "stills": 2018,
      "where": [
       {
        "at": "13:52",
@@ -428,7 +428,7 @@
      ]
     }
    ],
-   "sig": "dM6KOwtf/Rt4lRn8OYEiTmOSvb2hny38Fe+EwaQk1Qfatgcw2Qbr/o8m1zpsyOd/3xU2FnJcIQhSlQ/5bIFEvw=="
+   "sig": "WN3Bg0c7u8KsaI36A3JrXLXIbJpxO4clKQm/XtuWEwTLz828Ldsxihl+xNwJvuauAyQXx4cx+dqOe6uLcDmbnA=="
   },
   {
    "date": "2026-12-11",
@@ -471,7 +471,7 @@
      "sha": "640fefe95f0c3482109275f2aff69671b1d4a8ee95e52b3b7124ad86f88b5039"
     }
    ],
-   "sig": "aDNyWcR0JbIQUSiUXNS6ZHMUSlSUTxfNTRy31vt3/YJKFn45/6mn1SdW3H1H1utYrr6U18KDZVJTI2guGUqfJg=="
+   "sig": "2FJ5my2691dPkesv3XutZTt7dt0/uLWM8N3R9tJMGiVErAsc1aEJVQsz35AUpVtqmRdIGISRSFvynoz5p795Mg=="
   },
   {
    "date": "2026-12-12",
@@ -570,10 +570,18 @@
      "frames": 81,
      "bytes": 253176,
      "sha": "116df48c4edca29ac4ddd7a1585d0983262c770e51f9bd7c6edc8af4b99ac965"
+    },
+    {
+     "file": "clips/2026-12-12-1811.mp4",
+     "at": "18:11",
+     "sec": 10.1,
+     "frames": 121,
+     "bytes": 378134,
+     "sha": "e9117e3e381dfd88e29070cb0bfae1078ab7a5c71cc623d348cfa651cb9a59fd"
     }
    ],
-   "sig": "oGSJVMwdKAGvCCwjcABTsuQFxRUtdYvPAsE3uFMX+BACbcwQd5SEKcQ54pl4/Ws767GFqgfcndQ61oYQaObWJg=="
+   "sig": "a7lqKNplOrQgR1wM2Rprh3gwz7K+bj5ej33SQ68se+Et0wDurqIl1iR63RCdl+8JoLQgrvCo+jq5MwcAEFZRMQ=="
   }
  ],
- "seal": "IcwPq53pBwErVFnmiY1cQMuuAMNhoR1OGoKcWP0gf9IJqB4O2GzsXEu+TcOUQ7rRJYf6zxADrfTkMrBAzYZNTw=="
+ "seal": "cry0pr5lN9irErcbZXuL3J1+0y/YL5PdALvgsxtHHdsE+2pxLhSGB5ao1rjqRdDCGVnDqvVYrUEEiiuPOmngTg=="
 }
