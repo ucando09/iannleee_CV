@@ -1,10 +1,10 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-15T00:00:01+09:00",
+ "updated": "2026-12-16T00:10:12+09:00",
  "live": {
   "title": "Finals Study",
-  "endsAt": 1796857041612,
+  "endsAt": 1796857942546,
   "goalsDone": 0,
   "goalsTotal": 4
  },
@@ -72,7 +72,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "3GJxgc1OylhIs/GGXLFmmL4vXyEJSpggZfIdD+JC4256suAh7/ghFHXFaM90b5eee4aZ5XPrEbvIXqSKyaz+rA=="
+   "sig": "/uKQyQ9JEzhuhn9M9u7sS+OOFk7E5pqBHSYJKLkD2lLBut3j3TkptmewJuD4CMNobHE07phKMJYM25ccoTqQXQ=="
   },
   {
    "date": "2026-12-08",
@@ -198,7 +198,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "dpZqWNMCSfq6OsmD1UiK/fZvmAqMk+dydVB7thdD4NdsZCWky5KtmQ+4ie38qtIsW2zoxp+XCpxvr55+D+LJDQ=="
+   "sig": "bZDoCyBpA1KyJsuYvbRk4JyAA/Wvx/jIS1ur4SDeXNTZ/WmmI6fKBoXR2IwgL5uBL68luIhbD/zt7tSlRSR8aw=="
   },
   {
    "date": "2026-12-09",
@@ -298,7 +298,7 @@
      ]
     }
    ],
-   "sig": "W4ioTNyKqcSEw+Yin5guBSfrWGqt7sVdZGBQXhns0X6BitMPIiFlUnlnB0egmSJOheGqOlEgXKH6hyvxdlRyAg=="
+   "sig": "SImqFzMXzKM+IXANR2389lPwT1AqpUHR208h9fW92+e6etZPFFPmCmRBTF+ZSM5UvxhYQvQXR9F513yEEdBS0g=="
   },
   {
    "date": "2026-12-10",
@@ -307,7 +307,7 @@
      "title": "Finals Study",
      "start": "02:50",
      "planned": 120,
-     "focus": 2094,
+     "focus": 2701,
      "over": 0,
      "goals": [
       {
@@ -358,7 +358,7 @@
       }
      ],
      "live": true,
-     "clockOut": "07:57",
+     "clockOut": "08:12",
      "stills": 2035,
      "where": [
       {
@@ -428,7 +428,7 @@
      ]
     }
    ],
-   "sig": "b6V0Weg3WZRwtayVtP24pFSKqSn/cGRX9TSgZ4Ulg/31kokqLqeWOW2XH0LMhA5c6jUFBbw4omNl3umQ7pHKTQ=="
+   "sig": "XD0SQmHdP1d9ZsCaodYX+PSLhVkMcHDDLvVq03j6gyRK6l2Nnq9MraCaS95xWVOgktuv3GoRqAYZpMMB+CsHew=="
   },
   {
    "date": "2026-12-11",
@@ -471,7 +471,7 @@
      "sha": "640fefe95f0c3482109275f2aff69671b1d4a8ee95e52b3b7124ad86f88b5039"
     }
    ],
-   "sig": "FoXf37wv0TJq1P7TYH4IaBr5q3+AbXL/MXo72xN5sP/bqvkSIIjEh3knfLFPqtAMwv+adO6P8HYj4Rxm97jLYQ=="
+   "sig": "xEQ5EyR4S48sNK8w2Jyf/4yrVkA9oNizOk5lqOUJ5mKCLMvWcPj6EYVkxvPBbQ4YGLE5AZRYOvSCnlsB4wEEQw=="
   },
   {
    "date": "2026-12-12",
@@ -588,7 +588,7 @@
      "sha": "074e5c8afde3b4cbfdc3578a7b1aa975e1b1e716cd8d1ad0b037d3f9dee8128b"
     }
    ],
-   "sig": "wmqZ4NNRUi277uAbz3CwIfnT9EDsZ030F9D/kvPT97pzES1RrL0laokcPtENxjyLSriSqTjTDMggjwbWHwup5w=="
+   "sig": "4ACXTqsif7J060VShOyu29t+TI+iQDhjefkSqifffxbH75O/0gSQCZQNvoXWWV9E3esd4mZWRtrhctTLdnQvzg=="
   },
   {
    "date": "2026-12-13",
@@ -604,7 +604,7 @@
      "Numerical Analysis overview"
     ]
    },
-   "sig": "icyvFywi4+pVMfJdHwe4xn1FFZzZ5XYRE1VxO3Sxk3pamxDSMiYRcyy1Qr4Q4hjQo6TiKEYDdc2MRoPpqpgP8A=="
+   "sig": "OoTlx6E1kZ+IqyjeYsfVX5+3Ohy+ywl7nCqXD4JQI+qoQUD0UX6/Nv6BfDuGu8ztUvUbnfZ8osLQ57hjRWeNNg=="
   },
   {
    "date": "2026-12-14",
@@ -620,7 +620,7 @@
      "Numerical Analysis overview"
     ]
    },
-   "sig": "X5ibIjRTSnn3uEQS9kDsCblSdUoJOsdHDmugbpbMORkkuRHzpT/u+YSmd93yktXqOY3rlJCBTNAnZNtKDFYWCA=="
+   "sig": "ryQG61epkGLOqtc7H1f4gQd3TDymiif4CEDOEIPmqLzjEvi4hz+m5Tkp1DZWAR2iCUd3j36UIhFLvdMysIL5ng=="
   },
   {
    "date": "2026-12-15",
@@ -636,8 +636,42 @@
      "Numerical Analysis overview"
     ]
    },
-   "sig": "irLDklmgQjIww2wU0rGGToIBYD0GQ3minfaGvaLOP9BcM8odyjlfDobO3xaSR+LlaXCvOKnuPDAcr2b4E7KH8g=="
+   "closed": [
+    {
+     "t": "06:22",
+     "what": "Everytime",
+     "how": "tab",
+     "times": 4,
+     "verdict": "none",
+     "said": "No answer, so it stays closed."
+    },
+    {
+     "t": "20:44",
+     "what": "YouTube",
+     "how": "tab",
+     "reason": "i'm looking at the app settings to disable camera",
+     "verdict": "no",
+     "said": "The AI cannot be reached to check that, so it stays closed."
+    }
+   ],
+   "sig": "Xsq8cW55xoblTbKIibWm0D2hRxH9nXku4vMGMKnaAhMWA2uvT4MDgZkyV0foS7Ft7w8uTCqQmHnK9Ad0pBgTPw=="
+  },
+  {
+   "date": "2026-12-16",
+   "sessions": [],
+   "carry": {
+    "title": "Finals Study",
+    "from": "2026-12-10",
+    "start": "02:50",
+    "goals": [
+     "Ch.6 BJT Amplifiers cornell",
+     "Ch.6 MOSFET amp PSets",
+     "6.3 cornell",
+     "Numerical Analysis overview"
+    ]
+   },
+   "sig": "tSCSwQKahVAHRsnDRRv1jtW7DAMRBWH8q8zGQxiUH+FktGIN/uek/uJqa5XqMWBMWf/NWti7/1+vdqFd6ohqXw=="
   }
  ],
- "seal": "SqyqrSOAqVvPsmDoG5XqSpjL7Iw5MRy3ezohUQxVRsa0hIxAg8xjVmxe6ahTfUsy1E3PqmTlij+vBslgp2A9tA=="
+ "seal": "VpiwwW1AWDM7srBoqoA5pdd1JMY6xJFtmJv01d2bC9U0NtOlgPq7mPXiXMAnyEI/gLmeSTLJjXGk/1/B8hlX6A=="
 }
