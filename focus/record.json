@@ -1,13 +1,8 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-16T00:10:12+09:00",
- "live": {
-  "title": "Finals Study",
-  "endsAt": 1796857942546,
-  "goalsDone": 0,
-  "goalsTotal": 4
- },
+ "updated": "2026-12-16T11:32:06+09:00",
+ "live": null,
  "days": [
   {
    "date": "2026-12-07",
@@ -72,7 +67,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "/uKQyQ9JEzhuhn9M9u7sS+OOFk7E5pqBHSYJKLkD2lLBut3j3TkptmewJuD4CMNobHE07phKMJYM25ccoTqQXQ=="
+   "sig": "pim7vlwtCVIW5plhos/sicptKcuKU3FvM3qVwiVbQ5/WJzfNcK8JcVV4tx9WMt2VQbmXbQsQs+SB+vUgyFXc2g=="
   },
   {
    "date": "2026-12-08",
@@ -198,7 +193,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "bZDoCyBpA1KyJsuYvbRk4JyAA/Wvx/jIS1ur4SDeXNTZ/WmmI6fKBoXR2IwgL5uBL68luIhbD/zt7tSlRSR8aw=="
+   "sig": "XhIQVsW89cp2tPawlcpEew3kPV89/GDIrlnIw4GCRvv8rcwal4noqSDFHfvVpwC4rRBw6Z/uegsb1CJEopyf/Q=="
   },
   {
    "date": "2026-12-09",
@@ -298,7 +293,7 @@
      ]
     }
    ],
-   "sig": "SImqFzMXzKM+IXANR2389lPwT1AqpUHR208h9fW92+e6etZPFFPmCmRBTF+ZSM5UvxhYQvQXR9F513yEEdBS0g=="
+   "sig": "rG48eTk+BRjOKS6AFLQSG86McLYiCXPloa+8ExjmIK+nxJFhtZlXTnM7PQKRYFp/y9t6YgYxKuLTIlPMgXJU7Q=="
   },
   {
    "date": "2026-12-10",
@@ -307,24 +302,27 @@
      "title": "Finals Study",
      "start": "02:50",
      "planned": 120,
-     "focus": 2701,
+     "focus": 2962,
      "over": 0,
      "goals": [
       {
        "text": "Ch.6 BJT Amplifiers cornell",
-       "status": "open"
+       "status": "putoff",
+       "after": 6
       },
       {
        "text": "Ch.6 MOSFET amp PSets",
-       "status": "open"
+       "status": "putoff"
       },
       {
        "text": "6.3 cornell",
-       "status": "open"
+       "status": "putoff",
+       "after": 6
       },
       {
        "text": "Numerical Analysis overview",
-       "status": "open"
+       "status": "putoff",
+       "after": 6
       }
      ],
      "closed": [
@@ -357,8 +355,7 @@
        "said": "Claude is part of your study tools, and paying the invoice keeps it working for your lecture notes. Keep it quick."
       }
      ],
-     "live": true,
-     "clockOut": "08:12",
+     "released": true,
      "stills": 2035,
      "where": [
       {
@@ -428,7 +425,7 @@
      ]
     }
    ],
-   "sig": "XD0SQmHdP1d9ZsCaodYX+PSLhVkMcHDDLvVq03j6gyRK6l2Nnq9MraCaS95xWVOgktuv3GoRqAYZpMMB+CsHew=="
+   "sig": "LVcNcoX2JNUNvcJQshxIBLVHTjnGWo7JzIxa7WQf+y8hBnms1BrjdYiZkYtjoIzxa00kxUf+z3drb0cq8zac0g=="
   },
   {
    "date": "2026-12-11",
@@ -471,7 +468,7 @@
      "sha": "640fefe95f0c3482109275f2aff69671b1d4a8ee95e52b3b7124ad86f88b5039"
     }
    ],
-   "sig": "xEQ5EyR4S48sNK8w2Jyf/4yrVkA9oNizOk5lqOUJ5mKCLMvWcPj6EYVkxvPBbQ4YGLE5AZRYOvSCnlsB4wEEQw=="
+   "sig": "FeoGrZs7kwruOHghbSFXUvPuv68cJI6y34IWGAMBvtmnDhMsBESVk6Sh3xqaa/L0RVEEcDNXT6gcsZ6rHZ57+A=="
   },
   {
    "date": "2026-12-12",
@@ -588,7 +585,7 @@
      "sha": "074e5c8afde3b4cbfdc3578a7b1aa975e1b1e716cd8d1ad0b037d3f9dee8128b"
     }
    ],
-   "sig": "4ACXTqsif7J060VShOyu29t+TI+iQDhjefkSqifffxbH75O/0gSQCZQNvoXWWV9E3esd4mZWRtrhctTLdnQvzg=="
+   "sig": "xYkPqF++jq32UA2sArEOUOTN5X4hZcd46Dk7DnQFfzto9eDqygecGAI7Bd83vrKenv9SISIljU4AaLPqWW7V1A=="
   },
   {
    "date": "2026-12-13",
@@ -604,7 +601,7 @@
      "Numerical Analysis overview"
     ]
    },
-   "sig": "OoTlx6E1kZ+IqyjeYsfVX5+3Ohy+ywl7nCqXD4JQI+qoQUD0UX6/Nv6BfDuGu8ztUvUbnfZ8osLQ57hjRWeNNg=="
+   "sig": "xIUEg/4DWyzEhT5WZLG+NeKzBwkPoBwvNezfP7ieNqnY2ve03bl6j/OB/xm884XirLj2uyhwkP4m5Ubx+tVK4g=="
   },
   {
    "date": "2026-12-14",
@@ -620,7 +617,7 @@
      "Numerical Analysis overview"
     ]
    },
-   "sig": "ryQG61epkGLOqtc7H1f4gQd3TDymiif4CEDOEIPmqLzjEvi4hz+m5Tkp1DZWAR2iCUd3j36UIhFLvdMysIL5ng=="
+   "sig": "EqWZOoFROA+QpnA3FrgQZpl0f8d0NLvlaask/Y82kJOMlWK72AB5u1FIB823+PIDyxVzO3zYyYSRRpQNz/vWyg=="
   },
   {
    "date": "2026-12-15",
@@ -654,7 +651,7 @@
      "said": "The AI cannot be reached to check that, so it stays closed."
     }
    ],
-   "sig": "Xsq8cW55xoblTbKIibWm0D2hRxH9nXku4vMGMKnaAhMWA2uvT4MDgZkyV0foS7Ft7w8uTCqQmHnK9Ad0pBgTPw=="
+   "sig": "iIswOujLgM/61xxIA4KuZWGiCmUgDadvtbdsCz7m4HSzlOzRACrurhI7baulQnLsq1llNdUaxaKP1m9R5J+DIA=="
   },
   {
    "date": "2026-12-16",
@@ -664,14 +661,11 @@
     "from": "2026-12-10",
     "start": "02:50",
     "goals": [
-     "Ch.6 BJT Amplifiers cornell",
-     "Ch.6 MOSFET amp PSets",
-     "6.3 cornell",
-     "Numerical Analysis overview"
+     "Ch.6 MOSFET amp PSets"
     ]
    },
-   "sig": "tSCSwQKahVAHRsnDRRv1jtW7DAMRBWH8q8zGQxiUH+FktGIN/uek/uJqa5XqMWBMWf/NWti7/1+vdqFd6ohqXw=="
+   "sig": "O+s3ELRVt/GsfIyxi5K3vINLJSfJvQHz2jTBgzIWhiCPTNnDf+ZDpRkYXVWWObnohmqxQHGcdbewUghTcZGl1A=="
   }
  ],
- "seal": "VpiwwW1AWDM7srBoqoA5pdd1JMY6xJFtmJv01d2bC9U0NtOlgPq7mPXiXMAnyEI/gLmeSTLJjXGk/1/B8hlX6A=="
+ "seal": "S8bmii8yj0sbg1RoYj4p38+Y0QWdBWZK+q2akPfCLdyIzo9LCv+VZIAAzlFBt20rR13NSh8iJf5GyCivG5fwCw=="
 }
