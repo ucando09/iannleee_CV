@@ -1,13 +1,8 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-16T11:34:27+09:00",
- "live": {
-  "title": "Finals Study",
-  "endsAt": 1797389067205,
-  "goalsDone": 0,
-  "goalsTotal": 2
- },
+ "updated": "2026-12-16T11:45:16+09:00",
+ "live": null,
  "days": [
   {
    "date": "2026-12-07",
@@ -72,7 +67,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "YU/TtsaGxkKAJAJHZDBZmlhgoh/YA/+NvN3ZXGNF9Y0ir19HGcIbBzyus6iN5cxQhsEtef5+PNDwN36rxBEgMw=="
+   "sig": "MVdKxA+N55PyBqlBoVc7x1lsSM+w79ftvRpvOnSiAabjCtY8Vpw+p+I9BeYOPLaYNFlfFa1S4Fdy5B06ZgMWmQ=="
   },
   {
    "date": "2026-12-08",
@@ -198,7 +193,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "rMDqbO80ofX5rx8cPXarhWzocovl768YtElCvUzTnsI/df9PtIA+zpCM4mfXbOPjxROzs+uRMw0kHTTKth86lQ=="
+   "sig": "qzr/W8NMk+BCLfn0xEoqoQfHaLfLyc4FRbUK+nD4ri0iD4oJveNq4hcGxMQiOmF93mYXpBlUuSZ/GyhQwiFYrA=="
   },
   {
    "date": "2026-12-09",
@@ -298,7 +293,7 @@
      ]
     }
    ],
-   "sig": "ereKP/UUnvyTOekfs6lDQbf/UfcVd65XtIsBPOZ4yck49oiittx/2G/NhqniECC0FwuFNVVw2JMpzyA3GKfCaQ=="
+   "sig": "v2CxiJeQlf5kAnYtksCkb6LR+IxUMlPrMNk6OXOteDcCi58KnBl2fFslHyjWG5eDQv20vRuYeu49H539pLHe+g=="
   },
   {
    "date": "2026-12-10",
@@ -430,7 +425,7 @@
      ]
     }
    ],
-   "sig": "NjP0eoBMJhklRJXjyghBXAKeJr83U8uOGqY5FTB8oTfOfUAg5YS8vBjVjST2gXmt1jkYYD/hHbKKDLwW2NrNDw=="
+   "sig": "+8bNuNCoxLVcn7f/pVArlRJ27227EIjs4qa+0vKzBAnlnFKjuZy2sw+qxyJlAPVt8+BOdCdMZci4p6wKH9lYaA=="
   },
   {
    "date": "2026-12-11",
@@ -473,7 +468,7 @@
      "sha": "640fefe95f0c3482109275f2aff69671b1d4a8ee95e52b3b7124ad86f88b5039"
     }
    ],
-   "sig": "Hu+1GXkPoN0P2tSR9BtSrQafxNS/1rpMEZpCVrwmDuusN9/EgYn2ap8lOAFe+JgviVfhQr80krf+DYB+vjfZNA=="
+   "sig": "Bkvorr/dkFEg7Zb+SXcFxt8gPu33FCLMnRzBG0gxhCB9TLAvtnBCI0b+c2pOWC2bTVYlAHBrMMe0gESJ2quKEg=="
   },
   {
    "date": "2026-12-12",
@@ -590,7 +585,7 @@
      "sha": "074e5c8afde3b4cbfdc3578a7b1aa975e1b1e716cd8d1ad0b037d3f9dee8128b"
     }
    ],
-   "sig": "pFgGUPZLRC8ksZndWD87M8Y9CSP/4mFizZSy6Pp6mEaNdGbtJLSNzps19BhB0yHKd/mr0dkgWTUXCGkThzJVrQ=="
+   "sig": "ce5qNceCDKmFfSyV72osQhrR4rI7TZw8Dgd5XP5urwWJS8w785pFOak+bV6AIzZwY9fn85QmjXJJPp7Hny0EYw=="
   },
   {
    "date": "2026-12-13",
@@ -606,7 +601,7 @@
      "Numerical Analysis overview"
     ]
    },
-   "sig": "vJVhh4teiqNOLhNdWI5lAh79tmpFPcA6O0qXOE1D82lEs8dJElpze6q5y7ztOEEplz+GIQyGJ7b5DCIXn5tc6A=="
+   "sig": "H0mlsYRUc92K3tuUiei4/Y+tgn/v32G8Hiss0ipL4627RfBgZ/qR+WsL5WJ5joaz/PxiaUq1vLeFbcuXoVz9Ag=="
   },
   {
    "date": "2026-12-14",
@@ -622,7 +617,7 @@
      "Numerical Analysis overview"
     ]
    },
-   "sig": "ZIjk9o9wPl4v4a45mU+a3rT8HZZ9oyo8WILI8pRwoCR+wk8/RH+Ycv4XbzNIB0Tp19WR3C1jWKdgttCsoe2Uwg=="
+   "sig": "s1osVAgnKwiyBrqvIUuUS0pQNuGlIND3y2kt857WOY1IvHl1RxFUx/+E9iwjATJCtHsBy8GaLWmf5JqJtWnjsA=="
   },
   {
    "date": "2026-12-15",
@@ -656,7 +651,7 @@
      "said": "The AI cannot be reached to check that, so it stays closed."
     }
    ],
-   "sig": "sIwc6C8OchkwCUZVbG0oagugGUsURAKVFrH1qGeCQZpSOZDVH5Lhife37yZKcldDeu19nw1ztLx9wD0p3g2tBw=="
+   "sig": "hLCBK6Sy5zIvKt9YZQMIhQU8G1WQpSZIXHVnAlj78UBv/sk/6Vlgyg3Q/T/AdlSafuCJc+N6o/WWg1MqaUCoEQ=="
   },
   {
    "date": "2026-12-16",
@@ -665,20 +660,49 @@
      "title": "Finals Study",
      "start": "11:34",
      "planned": 10,
-     "focus": 0,
+     "focus": 8,
      "over": 0,
      "goals": [
       {
        "text": "finish week 1 cornell",
-       "status": "open"
+       "status": "putoff"
       },
       {
        "text": "week 1 pset",
-       "status": "open"
+       "status": "putoff"
       }
      ],
-     "closed": [],
-     "live": true,
+     "closed": [
+      {
+       "t": "11:39",
+       "what": "Claude",
+       "how": "min",
+       "note": "chatting with Claude about mock exams",
+       "reason": "그게 내 할일이야 / 회로설계실습이라는 과목을 시험친다고",
+       "verdict": "no",
+       "said": "Mock exams aren't your goals. You didn't say how Claude helps with week 1 cornell or the pset. Finish those first."
+      },
+      {
+       "t": "11:40",
+       "what": "Claude",
+       "how": "min",
+       "times": 2,
+       "note": "playing a resistor color quiz",
+       "back": true
+      },
+      {
+       "t": "11:43",
+       "what": "Claude",
+       "how": "min",
+       "times": 2,
+       "note": "building a resistor quiz app",
+       "back": true,
+       "reason": "아니 회로설계실습 시험이고 그걸 지금 준비하는 채팅이라고 씨발년아 / 아니 그게 내 PSET이야 교수가 준게 아니라 내가 클로드로 만든 quiz app을 푸는거라고",
+       "verdict": "no",
+       "said": "You said it isn't the professor's pset. A self-made quiz app isn't a listed goal. Do the pset first."
+      }
+     ],
+     "released": true,
      "stills": 0
     }
    ],
@@ -690,8 +714,8 @@
      "Ch.6 MOSFET amp PSets"
     ]
    },
-   "sig": "w4Fru6d0aFZipm4mN4rkcd4QR7TnanQIUKCSrDeOMpdJ8T54puJxFrcV9GJJf6Qp9HxLXsVj1DlpIUe/xoYsEA=="
+   "sig": "+EY4D+zKs8K5zjwn3XdBMSE8RGh/F9AbKmCVtG8/JTZ31ytIwvm5OOm4rK7mve6bOVhkkoRgukQ141PtdjdUHw=="
   }
  ],
- "seal": "DCWmIYurgcW9IXyrlrhqVw3WtM47h8/9iYtnZVxo9ByMdz6rxwmL7yrfXoT9z42gA40bzrNFdnJ40yPg3/ZgNQ=="
+ "seal": "P4GCdrO1A/RdJR9dTXbjbor5VCJ9L6Ki460C3jSny4hzgi0n3ayrGSJjWFiUCKiJW9/SpS5pH4YiUsGHxxQtFA=="
 }
