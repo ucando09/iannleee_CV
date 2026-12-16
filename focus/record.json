@@ -1,8 +1,13 @@
 {
  "version": 1,
  "since": "2026-12-07",
- "updated": "2026-12-16T11:32:06+09:00",
- "live": null,
+ "updated": "2026-12-16T11:34:27+09:00",
+ "live": {
+  "title": "Finals Study",
+  "endsAt": 1797389067205,
+  "goalsDone": 0,
+  "goalsTotal": 2
+ },
  "days": [
   {
    "date": "2026-12-07",
@@ -67,7 +72,7 @@
      "sha": "59bffca9b623b9657c080676b3bf15213569b9988b1de7dba6a7088cb07591e3"
     }
    ],
-   "sig": "pim7vlwtCVIW5plhos/sicptKcuKU3FvM3qVwiVbQ5/WJzfNcK8JcVV4tx9WMt2VQbmXbQsQs+SB+vUgyFXc2g=="
+   "sig": "YU/TtsaGxkKAJAJHZDBZmlhgoh/YA/+NvN3ZXGNF9Y0ir19HGcIbBzyus6iN5cxQhsEtef5+PNDwN36rxBEgMw=="
   },
   {
    "date": "2026-12-08",
@@ -193,7 +198,7 @@
      "sha": "bd40365f5e34c9632c6e00fb3e438823f3bf065e87969b3da080b8ae30c1ce63"
     }
    ],
-   "sig": "XhIQVsW89cp2tPawlcpEew3kPV89/GDIrlnIw4GCRvv8rcwal4noqSDFHfvVpwC4rRBw6Z/uegsb1CJEopyf/Q=="
+   "sig": "rMDqbO80ofX5rx8cPXarhWzocovl768YtElCvUzTnsI/df9PtIA+zpCM4mfXbOPjxROzs+uRMw0kHTTKth86lQ=="
   },
   {
    "date": "2026-12-09",
@@ -293,7 +298,7 @@
      ]
     }
    ],
-   "sig": "rG48eTk+BRjOKS6AFLQSG86McLYiCXPloa+8ExjmIK+nxJFhtZlXTnM7PQKRYFp/y9t6YgYxKuLTIlPMgXJU7Q=="
+   "sig": "ereKP/UUnvyTOekfs6lDQbf/UfcVd65XtIsBPOZ4yck49oiittx/2G/NhqniECC0FwuFNVVw2JMpzyA3GKfCaQ=="
   },
   {
    "date": "2026-12-10",
@@ -425,7 +430,7 @@
      ]
     }
    ],
-   "sig": "LVcNcoX2JNUNvcJQshxIBLVHTjnGWo7JzIxa7WQf+y8hBnms1BrjdYiZkYtjoIzxa00kxUf+z3drb0cq8zac0g=="
+   "sig": "NjP0eoBMJhklRJXjyghBXAKeJr83U8uOGqY5FTB8oTfOfUAg5YS8vBjVjST2gXmt1jkYYD/hHbKKDLwW2NrNDw=="
   },
   {
    "date": "2026-12-11",
@@ -468,7 +473,7 @@
      "sha": "640fefe95f0c3482109275f2aff69671b1d4a8ee95e52b3b7124ad86f88b5039"
     }
    ],
-   "sig": "FeoGrZs7kwruOHghbSFXUvPuv68cJI6y34IWGAMBvtmnDhMsBESVk6Sh3xqaa/L0RVEEcDNXT6gcsZ6rHZ57+A=="
+   "sig": "Hu+1GXkPoN0P2tSR9BtSrQafxNS/1rpMEZpCVrwmDuusN9/EgYn2ap8lOAFe+JgviVfhQr80krf+DYB+vjfZNA=="
   },
   {
    "date": "2026-12-12",
@@ -585,7 +590,7 @@
      "sha": "074e5c8afde3b4cbfdc3578a7b1aa975e1b1e716cd8d1ad0b037d3f9dee8128b"
     }
    ],
-   "sig": "xYkPqF++jq32UA2sArEOUOTN5X4hZcd46Dk7DnQFfzto9eDqygecGAI7Bd83vrKenv9SISIljU4AaLPqWW7V1A=="
+   "sig": "pFgGUPZLRC8ksZndWD87M8Y9CSP/4mFizZSy6Pp6mEaNdGbtJLSNzps19BhB0yHKd/mr0dkgWTUXCGkThzJVrQ=="
   },
   {
    "date": "2026-12-13",
@@ -601,7 +606,7 @@
      "Numerical Analysis overview"
     ]
    },
-   "sig": "xIUEg/4DWyzEhT5WZLG+NeKzBwkPoBwvNezfP7ieNqnY2ve03bl6j/OB/xm884XirLj2uyhwkP4m5Ubx+tVK4g=="
+   "sig": "vJVhh4teiqNOLhNdWI5lAh79tmpFPcA6O0qXOE1D82lEs8dJElpze6q5y7ztOEEplz+GIQyGJ7b5DCIXn5tc6A=="
   },
   {
    "date": "2026-12-14",
@@ -617,7 +622,7 @@
      "Numerical Analysis overview"
     ]
    },
-   "sig": "EqWZOoFROA+QpnA3FrgQZpl0f8d0NLvlaask/Y82kJOMlWK72AB5u1FIB823+PIDyxVzO3zYyYSRRpQNz/vWyg=="
+   "sig": "ZIjk9o9wPl4v4a45mU+a3rT8HZZ9oyo8WILI8pRwoCR+wk8/RH+Ycv4XbzNIB0Tp19WR3C1jWKdgttCsoe2Uwg=="
   },
   {
    "date": "2026-12-15",
@@ -651,11 +656,32 @@
      "said": "The AI cannot be reached to check that, so it stays closed."
     }
    ],
-   "sig": "iIswOujLgM/61xxIA4KuZWGiCmUgDadvtbdsCz7m4HSzlOzRACrurhI7baulQnLsq1llNdUaxaKP1m9R5J+DIA=="
+   "sig": "sIwc6C8OchkwCUZVbG0oagugGUsURAKVFrH1qGeCQZpSOZDVH5Lhife37yZKcldDeu19nw1ztLx9wD0p3g2tBw=="
   },
   {
    "date": "2026-12-16",
-   "sessions": [],
+   "sessions": [
+    {
+     "title": "Finals Study",
+     "start": "11:34",
+     "planned": 10,
+     "focus": 0,
+     "over": 0,
+     "goals": [
+      {
+       "text": "finish week 1 cornell",
+       "status": "open"
+      },
+      {
+       "text": "week 1 pset",
+       "status": "open"
+      }
+     ],
+     "closed": [],
+     "live": true,
+     "stills": 0
+    }
+   ],
    "carry": {
     "title": "Finals Study",
     "from": "2026-12-10",
@@ -664,8 +690,8 @@
      "Ch.6 MOSFET amp PSets"
     ]
    },
-   "sig": "O+s3ELRVt/GsfIyxi5K3vINLJSfJvQHz2jTBgzIWhiCPTNnDf+ZDpRkYXVWWObnohmqxQHGcdbewUghTcZGl1A=="
+   "sig": "w4Fru6d0aFZipm4mN4rkcd4QR7TnanQIUKCSrDeOMpdJ8T54puJxFrcV9GJJf6Qp9HxLXsVj1DlpIUe/xoYsEA=="
   }
  ],
- "seal": "S8bmii8yj0sbg1RoYj4p38+Y0QWdBWZK+q2akPfCLdyIzo9LCv+VZIAAzlFBt20rR13NSh8iJf5GyCivG5fwCw=="
+ "seal": "DCWmIYurgcW9IXyrlrhqVw3WtM47h8/9iYtnZVxo9ByMdz6rxwmL7yrfXoT9z42gA40bzrNFdnJ40yPg3/ZgNQ=="
 }
